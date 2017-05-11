@@ -41,7 +41,7 @@ imageView.kf.setImage(with: url, completionHandler: {
     // cacheType: CacheType
     //                  .none - Just downloaded
     //                  .memory - Got from memory cache
-    //                  .disk - Got from memory Disk
+    //                  .disk - Got from disk cache
     // imageUrl: URL of the image
 })
 ```
