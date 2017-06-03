@@ -447,7 +447,11 @@ struct MyCIFilter: CIImageProcessor {
 
 #### Use processor with `ImageCache`
 
-Although the `process` method of a `ImageProcessor` is only used in `ImageDownloader` to process the image right after the downloading, the `identidier` will be used when caching the processed images. Without the `identidier`, Kingfisher will not be able to tell which is the correct image in cache (Think about you have to store two version of an image from the same url, one should be filtered and another should be kept original).
+Kingfisher is smart enough to cache and get the processed images if you specified the correct `ImageProcessor` in option.
+
+Although the `process` method of a `ImageProcessor` is used to convert data or original image to another image. The `identidier` will be used when caching the processed images. 
+
+Without the `identidier`, Kingfisher will not be able to tell which is the correct image in cache (Think about you have to store two version of an image from the same url, one should be round cornered and another should be blurred. You need two different cache keys).
 
 When you use the extension methods of Kingfisher, please make sure to pass the `ImageProcessor` with options correctly, and Kingfisher will handle other things for you. However, there might be a chance that you need to interact with `ImageCache` yourself, for examle, to check whether a processed image already cached or not. In such situation, besides of passing in the key, you also need to supply the `identidier`:
 
@@ -461,6 +465,20 @@ ImageCache.default.isImageCached(
          forKey: url.cacheKey, 
          processorIdentifier: processor.identifier)
 ```
+
+#### Cache original image while using a processor
+
+If you are trying to process a same image with multiple processors, it may be worth to pass `.cacheOriginalImage` as an option. This will store the original downloaded image to cache as well:
+
+```swift
+let p = MyProcessor()
+imageView.kf.setImage(with: url, options: [.processor(p), .cacheOriginalImage])
+```
+
+Kingfisher will now try to get the image at `url`, apply processor `p` on it, then store both original image and the processed one to cache.
+ 
+When retrieving an image (by `ImageView` extension or `KingfisherManager`), Kingfisher will firstly check the version exactly matches input processor. If not found, Kingfisher will turn to get the original image and then apply processor on it (and of course store it to cache). By this mean, there is no need to access the Internet and it could bring a great performance. At last, if neither the processed image nor the original image could be found in cache, a downloading will be started and followed a processing phase.
+
 
 ### Serializer
 
@@ -476,6 +494,20 @@ imageView.kf.setImage(with: url, options: [.cacheSerializer(DefaultCacheSerializ
 ```
 
 > `DefaultCacheSerializer` converts cached data to a corresponded image object and vice versa. PNG, JPEG and GIF are supported by default.
+
+#### Format Indicated Cache
+
+If you need to specify what the format of image should be, use `FormatIndicatedCacheSerializer`. It provided serializers for all built-in supported format: `FormatIndicatedCacheSerializer.png`, `FormatIndicatedCacheSerializer.jpeg` and `FormatIndicatedCacheSerializer.gif`.
+
+By default (`DefaultCacheSerializer`), Kingfisher will respect the input image format and try to keep it unchanged. However, there are some exceptions. A common case is that when you using a `RoundCornerImageProcessor`, you may always want the alpha channel. If your original image is jpg, you may want to set the png serializer instead:
+
+```swift
+let roundCorner = RoundCornerImageProcessor(cornerRadius: 20)
+imageView.kf.setImage(with: url, 
+    options: [.processor(roundCorner), 
+              .cacheSerializer(FormatIndicatedCacheSerializer.png)]
+)
+```
 
 #### Create and use your own serializer
 
