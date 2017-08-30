@@ -31,6 +31,17 @@ let image = UIImage(named: "default_profile_icon")
 imageView.kf.setImage(with: url, placeholder: image)
 ```
 
+> You could also use a customized `UIView` or `NSView` as placeholder. Just make the view type conforming to `Placeholder`:
+
+	```swift
+	class MyView: UIView { /* Your implementation of view */ }
+	
+	extension MyView: Placeholder { /* Just leave it empty */}
+	
+	imageView.kf.setImage(with: url, placeholder: MyView())
+	```
+> The `MyView` instance will be added to / removed from the `imageView` as needed.
+
 #### With a completion handler
 
 ```swift
