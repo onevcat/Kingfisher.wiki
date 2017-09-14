@@ -12,6 +12,7 @@ Kingfisher is a lightweight and pure Swift implemented library for downloading a
 - [x] Prefetching images and show them from cache later when necessary.
 - [x] Extension over `UIImageView`, `NSImage` and `UIButton` for setting image from a URL directly.
 - [x] Built-in transition animation when setting images.
+- [x] Customizable placeholder while loading images.
 - [x] Extendable image processing and more image format support.
 
 The simplest using case is setting an image to an image view with extension:
@@ -26,7 +27,7 @@ It will download the image from `url`, send it to both memory and disk cache, th
 ## Requirements
 
 - iOS 8.0+ / macOS 10.10+ / tvOS 9.0+ / watchOS 2.0+
-- Swift 3 (Kingfisher 3.x), Swift 2.3 (Kingfisher 2.x)
+- Swift 4 (Kingfisher 4.x), Swift 3 (Kingfisher 3.x)
 
 ## Next Step
 

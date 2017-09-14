@@ -2,7 +2,7 @@
 
 ## Versions
 
-Kingfisher supports Swift 3 from [version 3.0](https://github.com/onevcat/Kingfisher/releases/tag/3.0.0). The latest Kingfisher version compatible with Swift 2.3 and prior is version 2.6.x. See the [release page](https://github.com/onevcat/Kingfisher/releases) to find the version you need. We will use the latest version in this guide. But the installation process should be the same for all versions.
+Kingfisher supports Swift 4 from [version 4.0](https://github.com/onevcat/Kingfisher/releases/tag/4.0.0). The latest Kingfisher version compatible with Swift 3.2 and prior is version 3.13.x. See the [release page](https://github.com/onevcat/Kingfisher/releases) to find the version you need. We will use the latest version in this guide. But the installation process should be the same for all versions.
 
 ## Installation
 
@@ -24,7 +24,7 @@ use_frameworks!
 target 'MyApp' do
   # your other pod
   # ...
-  pod 'Kingfisher', '~> 3.0'
+  pod 'Kingfisher', '~> 4.0'
 end
 ```
 
@@ -50,7 +50,7 @@ $ brew install carthage
 To integrate Kingfisher into your Xcode project using Carthage, specify it in your `Cartfile`:
 
 ``` ogdl
-github "onevcat/Kingfisher" ~> 3.0
+github "onevcat/Kingfisher" ~> 4.0
 ```
 
 Then, run the following command to build the Kingfisher framework:
@@ -89,7 +89,7 @@ let package = Package(
     name: "YourAwesomeSoftware",
     dependencies: [
         .Package(url: "https://github.com/onevcat/Kingfisher.git",
-                 majorVersion: 3)
+                 majorVersion: 4)
     ]
 )
 ```

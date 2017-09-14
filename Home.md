@@ -11,6 +11,7 @@
 
 ## Migration Guide
 
+* 4.0 Migration - Source compatible with 3.0, just Swift version update. Please ensure there is no warning before upgrading to Kingfisher 4.
 * [3.0 Migration Guide](https://github.com/onevcat/Kingfisher/wiki/Kingfisher-3.0-Migration-Guide)
 * [2.0 Migration Guide](https://github.com/onevcat/Kingfisher/wiki/Kingfisher-2.0-Migration-Guide)
 
