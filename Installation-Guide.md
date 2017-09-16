@@ -2,7 +2,7 @@
 
 ## Versions
 
-Kingfisher supports Swift 4 from [version 4.0](https://github.com/onevcat/Kingfisher/releases/tag/4.0.0). The latest Kingfisher version compatible with Swift 3.2 and prior is version 3.13.x. See the [release page](https://github.com/onevcat/Kingfisher/releases) to find the version you need. We will use the latest version in this guide. But the installation process should be the same for all versions.
+Kingfisher supports only Swift 4 from [version 4.0](https://github.com/onevcat/Kingfisher/releases/tag/4.0.0). If you are finding a Kingfisher version compatible with Swift 3.2 and prior, choose Kingfisher 3.13.x instead. See the [release page](https://github.com/onevcat/Kingfisher/releases) to find the version you need. We will use the latest version in this guide. But the installation process should be the same for all versions except the version number.
 
 ## Installation
 
@@ -125,4 +125,3 @@ import Kingfisher
 to the files in which you want to use this framework.
 
 Once you prepared, continue to have a look at the [Cheat Sheet](https://github.com/onevcat/Kingfisher/wiki/Cheat-Sheet) to see how to use Kingfisher.
-
