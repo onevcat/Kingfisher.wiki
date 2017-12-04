@@ -397,6 +397,12 @@ let processor = ColorControlsProcessor(brightness: 1.0, contrast: 0.7, saturatio
 // Black & White
 let processor = BlackWhiteProcessor()
 
+// Blend (iOS)
+let processor = BlendImageProcessor(blendMode: .darken, alpha: 1.0, backgroundColor: .lightGray)
+
+// Compositing
+let processor = CompositingImageProcessor(compositingOperation: .darken, alpha: 1.0, backgroundColor: .lightGray)
+
 imageView.kf.setImage(with: url, options: [.processor(processor)])
 ```
 
