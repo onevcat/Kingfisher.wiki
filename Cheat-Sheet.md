@@ -467,11 +467,11 @@ struct MyCIFilter: CIImageProcessor {
 
 Kingfisher is smart enough to cache and get the processed images if you specified the correct `ImageProcessor` in option.
 
-Although the `process` method of a `ImageProcessor` is used to convert data or original image to another image. The `identidier` will be used when caching the processed images. 
+Although the `process` method of a `ImageProcessor` is used to convert data or original image to another image. The `identifier` will be used when caching the processed images. 
 
-Without the `identidier`, Kingfisher will not be able to tell which is the correct image in cache (Think about you have to store two version of an image from the same url, one should be round cornered and another should be blurred. You need two different cache keys).
+Without the `identifier`, Kingfisher will not be able to tell which is the correct image in cache (Think about you have to store two version of an image from the same url, one should be round cornered and another should be blurred. You need two different cache keys).
 
-When you use the extension methods of Kingfisher, please make sure to pass the `ImageProcessor` with options correctly, and Kingfisher will handle other things for you. However, there might be a chance that you need to interact with `ImageCache` yourself, for examle, to check whether a processed image already cached or not. In such situation, besides of passing in the key, you also need to supply the `identidier`:
+When you use the extension methods of Kingfisher, please make sure to pass the `ImageProcessor` with options correctly, and Kingfisher will handle other things for you. However, there might be a chance that you need to interact with `ImageCache` yourself, for examle, to check whether a processed image already cached or not. In such situation, besides of passing in the key, you also need to supply the `identifier`:
 
 ```swift
 let processor = WebpProcessor()
