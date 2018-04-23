@@ -377,7 +377,7 @@ imageView.kf.setImage(with: url, options: [.processor(DefaultImageProcessor.defa
 let processor = RoundCornerImageProcessor(cornerRadius: 20)
 
 // Resizing
-let processor = ResizingImageProcessor(targetSize: CGSize(width: 100, height: 100))
+let processor = ResizingImageProcessor(referenceSize: CGSize(width: 100, height: 100))
 
 // Cropping
 let processor = CroppingImageProcessor(size: CGSize(width: 100, height: 100), anchor: CGPoint(x: 0.5, y: 0.5))
