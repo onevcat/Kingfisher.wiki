@@ -2,7 +2,7 @@
 
 ## Versions
 
-Kingfisher supports only Swift 4 from [version 4.0](https://github.com/onevcat/Kingfisher/releases/tag/4.0.0). If you are finding a Kingfisher version compatible with Swift 3.2 and prior, choose Kingfisher 3.13.x instead. See the [release page](https://github.com/onevcat/Kingfisher/releases) to find the version you need. We will use the latest version in this guide. But the installation process should be the same for all versions except the version number.
+Kingfisher supports from Swift 4 from [version 5.0](https://github.com/onevcat/Kingfisher/releases/tag/5.0.0). If you are trying to use Kingfisher with an earlier Swift version, see the [release page](https://github.com/onevcat/Kingfisher/releases) to find what you need. We will use the latest version in this guide. But the installation process should be the same for all versions except the version number.
 
 ## Installation
 
@@ -18,13 +18,13 @@ To integrate Kingfisher into your Xcode project using CocoaPods, specify it to a
 
 ``` ruby
 source 'https://github.com/CocoaPods/Specs.git'
-platform :ios, '8.0'
+platform :ios, '10.0'
 use_frameworks!
 
 target 'MyApp' do
   # your other pod
   # ...
-  pod 'Kingfisher', '~> 4.0'
+  pod 'Kingfisher', '~> 5.0'
 end
 ```
 
@@ -50,57 +50,42 @@ $ brew install carthage
 To integrate Kingfisher into your Xcode project using Carthage, specify it in your `Cartfile`:
 
 ``` ogdl
-github "onevcat/Kingfisher" ~> 4.0
+github "onevcat/Kingfisher" ~> 5.0
 ```
 
 Then, run the following command to build the Kingfisher framework:
 
 ``` bash
 $ carthage update
-
 ```
 
-At last, you need to set up your Xcode project manually to add the Kingfisher framework.
+At last, you need to set up your Xcode project manually to add the Kingfisher framework:
 
-On your application targets’ “General” settings tab, in the “Linked Frameworks and Libraries” section, drag and drop each framework you want to use from the Carthage/Build folder on disk.
+1. On your application targets’ “General” settings tab, in the “Linked Frameworks and Libraries” section, drag and drop each framework you want to use from the Carthage/Build folder on disk.
 
-On your application targets’ “Build Phases” settings tab, click the “+” icon and choose “New Run Script Phase”. Create a Run Script with the following content:
+2. On your application targets’ “Build Phases” settings tab, click the “+” icon and choose “New Run Script Phase”. Create a Run Script with the following content:
 
-``` 
-/usr/local/bin/carthage copy-frameworks
-```
+  ``` 
+  /usr/local/bin/carthage copy-frameworks
+  ```
 
-and add the paths to the frameworks you want to use under “Input Files”:
+3. Add the paths to the frameworks you want to use under “Input Files”:
 
-``` 
-$(SRCROOT)/Carthage/Build/iOS/Kingfisher.framework
-```
+  ``` 
+  $(SRCROOT)/Carthage/Build/iOS/Kingfisher.framework
+  ```
 
-For more information about how to use Carthage, please see its [project page](https://github.com/Carthage/Carthage).
+4. Add the paths to the copied frameworks to the “Output Files”:
 
-### Swift Package Manager
+  ```
+  $(BUILT_PRODUCTS_DIR)/$(FRAMEWORKS_FOLDER_PATH)/Kingfisher.framework
+  ```
 
-[Swift Package Manager](https://github.com/apple/swift-package-manager) might be also your choice for package management. Just add the url of this repo to your `Package.swift` file as a dependency:
-
-```swift
-import PackageDescription
-
-let package = Package(
-    name: "YourAwesomeSoftware",
-    dependencies: [
-        .Package(url: "https://github.com/onevcat/Kingfisher.git",
-                 majorVersion: 4)
-    ]
-)
-```
-
-Then run `swift build` whenever you get prepared.
-
-You could know more information on how to use Swift Package Manager in Apple's [official page](https://swift.org/package-manager/).
+In step 3 and 4, you may choose another framework (like `Kingfisher-macOS.framework`) if you are working for a different platform. For more information about how to use Carthage, please see its [project page](https://github.com/Carthage/Carthage).
 
 ### Manually
 
-It is not recommended to install the framework manually, but if you prefer not to use either of the aforementioned dependency managers, you can integrate Kingfisher into your project manually. A regular way to use Kingfisher in your project would be using Embedded Framework.
+It is not recommended to install the framework manually, but if you prefer not to use either of the aforementioned dependency managers, you can integrate Kingfisher into your project manually. A regular way to use Kingfisher in your project would be using the Embedded Framework.
 
 - Add Kingfisher as a [submodule](http://git-scm.com/docs/git-submodule). In your favorite terminal, `cd` into your top-level project directory, and entering the following command:
 
@@ -122,6 +107,6 @@ After installation, you could import Kingfisher to your project by adding this:
 import Kingfisher
 ```
 
-to the files in which you want to use this framework.
+to the files in which you want to use Kingfisher.
 
 Once you prepared, continue to have a look at the [Cheat Sheet](https://github.com/onevcat/Kingfisher/wiki/Cheat-Sheet) to see how to use Kingfisher.
