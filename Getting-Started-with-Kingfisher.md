@@ -25,30 +25,28 @@ let url = URL(string: "https://example.com/image.png")
 imageView.kf.setImage(with: url)
 ```
 
-Kingfisher will download the image from `url`, send it to both the memory cache and the disk cache, and display it in `imageView`. When you use the same code later, the image will be retrieved from cache and shown immediately.
+Kingfisher will download the image from `url`, send it to both memory cache and disk cache, and display it in `imageView`. When you set with the same URL later, the image will be retrieved from cache and shown immediately.
 
-### More Interesting Example
+### A More Advanced Example
 
-With the options and callbacks, you can express hard tasks and use Kingfisher in a powerful way. For example, the code below: 
+With the powerful options, you can do hard tasks with Kingfisher in a simple way. For example, the code below: 
 
-1. Downsamples a high resolution image to match the image view size.
-2. Makes it round cornered with a given radius.
-3. Shows a system indicator and a placeholder image while downloading.
-4. When prepared, it animates the small thumbnail image with a fade in effect. 
-5. The the original large image is also cached to disk for later use, to get rid of downloading again in a detail view.
-6. A console log is printed when the task finishes, either for success or failure.
+1. Downloads a high resolution image.
+2. Downsamples it to match the image view size.
+3. Makes it round cornered with a given radius.
+4. Shows a system indicator and a placeholder image while downloading.
+5. When prepared, it animates the small thumbnail image with a "fade in" effect. 
+6. The the original large image is also cached to disk for later use, to get rid of downloading it again in a detail view.
+7. A console log is printed when the task finishes, either for success or failure.
 
 ```swift
 let url = URL(string: "https://example.com/high_resolution_image.png")
-let scale = UIScreen.main.scale
-let placeholderImage = UIImage(named: "placeholderImage")
 let processor = DownsamplingImageProcessor(size: imageView.size)
              >> RoundCornerImageProcessor(cornerRadius: 20)
-
 imageView.kf.indicatorType = .activity
 imageView.kf.setImage(
     with: resource,
-    placeholder: placeholderImage,
+    placeholder: UIImage(named: "placeholderImage"),
     options: [
         .processor(processor),
         .scaleFactor(UIScreen.main.scale),
@@ -65,6 +63,9 @@ imageView.kf.setImage(
     }
 }
 ```
+
+It is really a very common situation I will meet in my daily work. Think about how many lines you need to write if without Kingfisher. You will fall in love with it!
+
 
 ### Learn More
 
