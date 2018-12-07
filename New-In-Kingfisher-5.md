@@ -88,7 +88,7 @@ let fileURL: URL = //...A URL in local disk.
 let provider = LocalFileImageDataProvider(fileURL: fileURL)
 
 // Load image data from `provider`, use `p` to process the image, and store it in cache.
-imageView.kf.setImage(with: .provider(provider), options: [.processor(p)])
+imageView.kf.setImage(with: provider, options: [.processor(p)])
 ```
 
 By doing so, you can provide data from arbitrary source, at the same time, keep using Kingfisher's other functionality.

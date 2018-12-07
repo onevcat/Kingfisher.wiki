@@ -181,6 +181,22 @@ var tasks: [DownloadTask] = [
 tasks.forEach { $0.cancel() }
 ```
 
+#### `ImageProcessor` conformance
+
+If you created your own `ImageProcessor` or `CacheSerializer` types, you may find that they are now not compiling. This is because the method signature of `process(item:options:)` and `image(with:options:)` changed a bit. Now, the method accepts a `KingfisherParsedOptionsInfo` option instead of the original `KingfisherOptionsInfo`. So just change the type should make your code compile again:
+
+```swift
+// Before
+func process(item: ImageProcessItem, options: KingfisherOptionsInfo) -> Image? { /* */ }
+func image(with data: Data, options: KingfisherOptionsInfo) -> Image? { /* */ }
+```
+
+```swift
+// Now
+func process(item: ImageProcessItem, options: KingfisherParsedOptionsInfo) -> Image? { /* */ }
+func image(with data: Data, options: KingfisherParsedOptionsInfo) -> Image? { /* */ }
+```
+
 #### Other Minor Changes
 
 For other changes, you should be able to get a warning with help messages when building. Follow the tips to make changes to you Kingfisher 4 code.

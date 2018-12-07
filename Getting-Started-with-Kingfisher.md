@@ -59,7 +59,7 @@ imageView.kf.setImage(
     result in
     switch result {
     case .success(let value):
-        print("Task done for: \(value.source?.url?.absoluteString ?? "")")
+        print("Task done for: \(value.source.url?.absoluteString ?? "")")
     case .failure(let error):
         print("Job failed: \(error.localizedDescription)")
     }

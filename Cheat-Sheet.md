@@ -1,363 +1,415 @@
 > #### Feel free to copy & paste code below.
 
-This documentation will describe some most common usage of Kingfisher. The code snippet is based on iOS. However, the similar code should also work for other platforms like macOS, by replacing the corresponding class (such as `UIImage` to `NSImage`, etc).
+This documentation will describe some most common usage of Kingfisher. The code snippet is based on iOS. However, the similar code should also work for other platforms like macOS or tvOS, by replacing the corresponding class (such as `UIImage` to `NSImage`, etc).
 
-### Working with Kingfisher extensions for UI component
+This guide covers most useful part of Kingfisher components. If you want to know the detail of them, please also check the full [API Reference](http://onevcat.github.io/Kingfisher/).
 
-Some convenient extensions are supplied in Kingfisher. It covers most used features, and supports all regular image related UI components: `UIImageView`, `NSImageView`, `UIButton` and `NSButton`. We recommend to use these methods to keep your code simple.
+### Most common tasks
 
-#### Simply set an image from url to an image view
+The view extension based APIs (for `UIImageView`, `NSImageView`, `UIButton` and `NSButton`) should be your first choice whenever possible. It keeps your code simple and elegant.
+
+#### Setting image with a `URL`
 
 ```swift
-let url = URL(string: "https://domain.com/image.jpg")!
+let url = URL(string: "https://example.com/image.jpg")
 imageView.kf.setImage(with: url)
 ```
 
-> Kingfisher will try to get the image from cache first. If not found, download and cache it for later use.
-> 
-> The `absoluteString` of `url` will be used as the cache key by default.
+This simple code:
 
-#### Use a specified key other than the url for cache
+1. Checks whether an image is cached under the key `url.absoluteString`.
+2. If an image was found in cache (either in memory or disk), sets it to `imageView.image`.
+3. If not, creates a request and download it from `url`.
+4. Converts the downloaded data to a `UIImage` object.
+5. Caches the image to memory cache, and store the data to disk cache.
+6. Sets the `imageView.image` to display it.
 
-```swift
-let resource = ImageResource(downloadURL: url, cacheKey: "my_cache_key")
-imageView.kf.setImage(with: resource)
-```
+Later, when you call `setImage` with the same `url` again, only the first two steps will be performed, unless the cache is purged.
 
-#### With a placeholder image while downloading
+#### Showing a placeholder
 
 ```swift
 let image = UIImage(named: "default_profile_icon")
 imageView.kf.setImage(with: url, placeholder: image)
 ```
 
-> You could also use a customized `UIView` or `NSView` as placeholder. Just make the view type conforming to `Placeholder`:
+The `image` will show in the `imageView` while downloading from `url`.
 
-```swift
-class MyView: UIView { /* Your implementation of view */ }
-	
-extension MyView: Placeholder { /* Just leave it empty */}
-	
-imageView.kf.setImage(with: url, placeholder: MyView())
-```
-
+> You could also use a customized `UIView` or `NSView` as placeholder, by conforming it to `Placeholder`:
+>
+> ```swift
+> class MyView: UIView { /* Your implementation of view */ }
+>
+> extension MyView: Placeholder { /* Just leave it empty */}
+> 
+> imageView.kf.setImage(with: url, placeholder: MyView())
+> ```
+>
 > The `MyView` instance will be added to / removed from the `imageView` as needed.
 
-#### With a completion handler
-
-```swift
-imageView.kf.setImage(with: url, completionHandler: { 
-    (image, error, cacheType, imageUrl) in
-    // image: Image? `nil` means failed
-    // error: NSError? non-`nil` means failed
-    // cacheType: CacheType
-    //                  .none - Just downloaded
-    //                  .memory - Got from memory cache
-    //                  .disk - Got from disk cache
-    // imageUrl: URL of the image
-})
-```
-
-#### With a loading indicator while downloading
+#### Showing an loading indicator while downloading
 
 ```swift
 imageView.kf.indicatorType = .activity
 imageView.kf.setImage(with: url)
 ```
 
-#### Use your own GIF file or any image as the indicator image while downloading
+Show a `UIActivityIndicatorView` in center of image view while downloading.
 
-```swift
-let p = Bundle.main.path(forResource: "loader", ofType: "gif")!
-let data = try! Data(contentsOf: URL(fileURLWithPath: p))
-
-imageView.kf.indicatorType = .image(imageData: data)
-
-imageView.kf.setImage(with: url)
-```
-
-#### Customize the indicator with any view you want
-
-```swift
-struct MyIndicator: Indicator {
-    let view: UIView = UIView()
-    
-    func startAnimatingView() { view.isHidden = false }
-    func stopAnimatingView() { view.isHidden = true }
-    
-    init() {
-        view.backgroundColor = .red
-    }
-}
-
-let i = MyIndicator()
-imageView.kf.indicatorType = .custom(indicator: i)
-```
-
-#### Or update your own indicator UI with progress block
-
-```swift
-imageView.kf.setImage(with: url, progressBlock: {
-    receivedSize, totalSize in
-    let percentage = (Float(receivedSize) / Float(totalSize)) * 100.0
-    print("downloading progress: \(percentage)%")
-    myIndicator.percentage = percentage
-})
-```
-
-#### Add a fade transition when setting image after downloaded
+#### Fading in downloaded image
 
 ```swift
 imageView.kf.setImage(with: url, options: [.transition(.fade(0.2))])
 ```
 
-#### Transform downloaded image to round corner before displaying and caching
+#### Completion handler
 
 ```swift
-let processor = RoundCornerImageProcessor(cornerRadius: 20)
-imageView.kf.setImage(with: url, placeholder: nil, options: [.processor(processor)])
-```
+imageView.kf.setImage(with: url) { result in
+    // `result` is either a `.success(RetrieveImageResult)` or a `.failure(KingfisherError)`
+    switch result {
+    case .success(let value):
+        // The image was set to image view:
+        print(value.image)
 
-> You can also use other processor to get blur/tint/black & white or some other effect.
+        // From where the image was retrieved:
+        // - .none - Just downloaded.
+        // - .memory - Got from memory cache.
+        // - .disk - Got from disk cache.
+        print(value.cacheType)
 
-#### Apply multiple processor before setting the image
+        // The source object which contains information like `url`.
+        print(value.source)
 
-```swift
-let processor = BlurImageProcessor(blurRadius: 4) >> RoundCornerImageProcessor(cornerRadius: 20)
-imageView.kf.setImage(with: url, placeholder: nil, options: [.processor(processor)])
-```
-
-#### Skip cache searching, force downloading image again 
-
-```swift
-imageView.kf.setImage(with: url, options: [.forceRefresh])
-```
-
-#### Only search cache for the image, do not download if not existing
-
-```swift
-imageView.kf.setImage(with: url, options: [.onlyFromCache])
-```
-
-#### For `UIButton` & `NSButton`
-
-```swift
-let uiButton: UIButton = //...
-uiButton.kf.setImage(with: url, for: .normal, placeholder: nil, options: nil, progressBlock: nil, completionHandler: nil)
-uiButton.kf.setBackgroundImage(with: url, for: .normal, placeholder: nil, options: nil, progressBlock: nil, completionHandler: nil)
-
-let nsButton: NSButton = //...
-nsButton.kf.setImage(with: url, placeholder: nil, options: nil, progressBlock: nil, completionHandler: nil)
-nsButton.kf.setAlternateImage(with: url, placeholder: nil, options: nil, progressBlock: nil, completionHandler: nil)
-```
-
-### Cache & Downloader
-
-Kingfisher is composed with two main component: an `ImageDownloader` for downloading images, and an `ImageCache` to manipulate the cache. You can use either of them separately.
-
-#### Use `ImageDownloader` to download an image without caching
-
-```swift
-ImageDownloader.default.downloadImage(with: url, options: [], progressBlock: nil) {
-    (image, error, url, data) in
-    print("Downloaded Image: \(image)")
-}
-```
-
-#### Use `ImageCache` to store or get images
-
-```swift
-let image: UIImage = //...
-ImageCache.default.store(image, forKey: "key_for_image")
-
-let anotherImage: UIImage = //...
-let imageData = //.. Data from anotherImage
-ImageCache.default.store(anotherImage, 
-                         original: imageData, 
-                         forKey: "key_for_another_image", 
-                         toDisk: false)
-
-ImageCache.default.isImageCached(forKey: "key_for_image")
-// (cached: true, cacheType: .memory)
-ImageCache.default.isImageCached(forKey: "key_for_another_image")
-// (cached: true, cacheType: .memory)
-
-// Force quit and relaunch
-ImageCache.default.isImageCached(forKey: "key_for_image")
-// (cached: true, cacheType: .disk)
-ImageCache.default.isImageCached(forKey: "key_for_another_image")
-// (cached: false, cacheType: .none)
-
-ImageCache.default.retrieveImage(forKey: "key_for_image", options: nil) { 
-    image, cacheType in
-    if let image = image {
-	    print("Get image \(image), cacheType: \(cacheType).")
-	    //In this code snippet, the `cacheType` is .disk
-    } else {
-       print("Not exist in cache.")
+    case .failure(let error):
+        print(error) // The error happens
     }
 }
 ```
 
-#### Remove a cached image
+#### Round conner image
 
 ```swift
-// From both memory and disk
-ImageCache.default.removeImage(forKey: "key_for_image")
-
-// Only from memory
-ImageCache.default.removeImage(forKey: "key_for_image", fromDisk: false)
+let processor = RoundCornerImageProcessor(cornerRadius: 20)
+imageView.kf.setImage(with: url, options: [.processor(processor)])
 ```
 
+> There are also a bunch of built-in processors in Kingfisher. See the [Processor](#processor) section below.
 
-#### Set maximum disk cache size for default cache
+#### Getting an image without UI
 
-```swift
-// 50 MB
-ImageCache.default.maxDiskCacheSize = 50 * 1024 * 1024
-// Default value is 0, which means no limit.
-```
-
-> The `default` downloader will be used by image extension methods, if no customized one set.
-
-#### Get used size of disk for a cache
+Sometimes, you just want to get the image with Kingfisher instead of setting it to an image view. Use `KingfisherManager` for it:
 
 ```swift
-ImageCache.default.calculateDiskCacheSize { size in
-    print("Used disk size by bytes: \(size)")
+KingfisherManager.shared.retrieveImage(with: url) { result in 
+    // Do something with `result`
 }
 ```
 
-#### Clear cache manually
+### Cache
+
+Kingfisher is using a hybrid `ImageCache` to manage the cached images, It consists of a memory storage and a disk storage, and provides high level APIs to manipulate the cache system. If not specified, the `ImageCache.default` instance will be used across in Kingfisher.
+
+#### Using another cache key
+
+By default, The `absoluteString` of `url` will be used as the cache key. You can change it by creating an `ImageResource` with your own key.
 
 ```swift
-// Clear memory cache right away.
+let resource = ImageResource(downloadURL: url, cacheKey: "my_cache_key")
+imageView.kf.setImage(with: resource)
+```
+
+Kingfisher will use the `cacheKey` to search images in cache later. Use a different key for different image.
+
+#### Check whether an image in cache
+
+```swift
+let cache = ImageCache.default
+let cached = cache.isCached(forKey: cacheKey)
+
+// To know where the cached image is:
+let cacheType = cache.imageCachedType(forKey: cacheKey)
+// `.memory`, `.disk` or `.none`.
+```
+
+If you used a processor when you retrieve the image, the processed image will be stored in cache. In this case, also pass the processor identifier:
+
+```swift
+let processor = RoundCornerImageProcessor(cornerRadius: 20)
+imageView.kf.setImage(with: url, options: [.processor(processor)])
+
+// Later
+cache.isCached(forKey: cacheKey, processorIdentifier: processor.identifier)
+```
+
+#### Get an image from cache
+
+```swift
+cache.retrieveImage(forKey: "cacheKey") { result in
+    switch result {
+    case .success(let value):
+        print(value.cacheType)
+
+        // If the `cacheType is `.none`, `image` will be `nil`.
+        print(value.image)
+
+    case .failure(let error):
+        print(error)
+    }
+}
+```
+
+#### Set limit for cache
+
+For memory storage, you can set its `totalCostLimit` and `countLimit`:
+
+```swift
+// Limit memory cache size to 300 MB.
+cache.memoryStorage.config.totalCostLimit = 300 * 1024 * 1024
+
+// Limit memory cache to hold 150 images at most. 
+cache.memoryStorage.config.countLimit = 150
+```
+
+By default, the `totalCostLimit` of memory cache is 25% of your total memory in device, and there is no limit on image count.
+
+For disk storage, you can set `sizeLimit` for space on file system.
+
+```swift
+// Limit disk cache size to 1 GB.
+cache.diskStorage.config.sizeLimit =  = 1000 * 1024 * 1024
+```
+
+#### Set default expiration for cache
+
+Both memory storage and disk storage have default expiration setting. Images in memory storage will expire after 5 minutes from last accessed, while it is a week for images in disk storage. You can change this value by:
+
+```swift
+// Memory image expires after 10 minutes.
+cache.memoryStorage.config.expiration = .seconds(600)
+
+// Disk image never expires.
+cache.diskStorage.config.expiration = .never
+```
+
+If you want to override this expiration for a certain image when caching it, pass in with an option:
+
+```swift
+// This image will never expire in memory cache.
+imageView.kf.setImage(with: url, options: [.memoryCacheExpiration(.never)])
+```
+
+The expired memory cache will be purged with a duration of 2 minutes. If you want it happens more frequently:
+
+```swift
+// Check memory clean up every 30 seconds.
+cache.memoryStorage.config.cleanInterval = 30
+```
+
+#### Store images to cache manually
+
+By default, view extension methods and `KingfisherManager` will store the retrieved image to cache automatically. But you can also store an image to cache yourself:
+
+```swift
+let image: UIImage = //...
+cache.store(image, forKey: cacheKey)
+```
+
+If you have the original data of that image, also pass it to `ImageCache`, it helps Kingfisher to determine in which format the image should be stored:
+
+```swift
+let data: Data = //...
+let image: UIImage = //...
+cache.store(image, original: data, forKey: cacheKey)
+```
+
+#### Remove images from cache manually
+
+Kingfisher manages its cache automatically. But you still can manually remove a certain image from cache:
+
+```swift
+cache.default.removeImage(forKey: cacheKey)
+```
+
+Or, with more control:
+
+```swift
+cache.removeImage(
+    forKey: cacheKey,
+    processorIdentifier: processor.identifier,
+    fromMemory: false,
+    fromDisk: true)
+{
+    print("Removed!")
+}
+```
+
+#### Clear the cache
+
+```swift
+// Remove all.
 cache.clearMemoryCache()
+cache.clearDiskCache { print("Done") }
 
-// Clear disk cache. This is an async operation.
-cache.clearDiskCache()
-
-// Clean expired or size exceeded disk cache. This is an async operation.
-cache.cleanExpiredDiskCache()
+// Remove only expired.
+cache.cleanExpiredMemoryCache()
+cache.cleanExpiredDiskCache { print("Done") }
 ```
 
-> Kingfisher will purge the memory cache when received a memory warning, as well as clean the expired and size exceeded cache when needed. Normally there is no need to clean cache yourself. These methods exist in case of you want your users have more control on the cache.
-
-#### Set longest time duration of the cache being stored in disk
+#### Report the disk storage size
 
 ```swift
-// 3 days
-ImageCache.default.maxCachePeriodInSecond = 60 * 60 * 24 * 3
-// Default value is 60 * 60 * 24 * 7, which means 1 week.
-```
-
-> Set this value to a negative value (like `-1`) will make the disk cache never expiring.
-
-#### Add a default path extension to each cached file
-
-```swift
-// Set a default path extension
-KingfisherManager.shared.cache.pathExtension = "jpg"
-```
-
-> Especially useful when using Kingfisher on macOS and wanting to add
-drag-drop. Most web input fields won't accept files without a path
-extension (like .jpg).
-
-#### Set timeout duration for default image downloader
-
-```swift
-// 30 second
-ImageDownloader.default.downloadTimeout = 30.0
-// Default value is 15.
-```
-
-#### Use customized downloader and cache instead of the default ones
-
-```swift
-let downloader = ImageDownloader(name: "huge_image_downloader")
-downloader.downloadTimeout = 150.0
-let cache = ImageCache(name: "longer_cache")
-cache.maxDiskCacheSize = 60 * 60 * 24 * 30
-
-imageView.kf.setImage(with: url, options: [.downloader(downloader), .targetCache(cache)])
-```
-
-#### Cancel a downloading or retriving task
-
-```swift
-// In table view data source
-func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-    //...
-    cell.imageView.kf.setImage(with: url)
-    //...
+ImageCache.default.calculateDiskStorageSize { result in
+    switch result {
+    case .success(let size):
+        print("Disk cache size: \(Double(size) / 1024 / 1024) MB")
+    case .failure(let error):
+        print(error)
+    }
 }
+```
 
-// In table view delegate
-func tableView(_ tableView: UITableView, didEndDisplaying cell: UITableViewCell, forRowAt indexPath: IndexPath) {
-	//...
-	cell.imageView.kf.cancelDownloadTask()
+#### Create your own cache and use it
+
+```swift
+// The `name` parameter is used to identify the disk cache bound to the `ImageCache`.
+let cache = ImageCache(name: "my-own-cache")
+imageView.kf.setImage(with: url, options: [.targetCache(cache)])
+```
+
+### Downloader
+
+`ImageDownloader` wraps a `URLSession` for downloading an image from the Internet. Similar to `ImageCache`, there is an `ImageDownloader.default` for downloading tasks.
+
+#### Downloading an image manually
+
+Usually, you may use Kingfisher's view extension methods or `KingfisherManager` to retrieve an image. They will try to search in cache first to prevent unnecessary download task. In some cases, if you only want to download a target image without caching it:
+
+```swift
+let downloader = ImageDownloader.default
+downloader.downloadImage(with: url) { result in
+    switch result {
+    case .success(let value):
+        print(value.image)
+    case .failure(let error):
+        print(error)
+    }
 }
 ```
 
 #### Modify a request before sending
 
+When you have a permission control for your image resource, you can modify the request by using a `.requestModifier`:
+
 ```swift
 let modifier = AnyModifier { request in
     var r = request
-    r.setValue("", forHTTPHeaderField: "Access-Token")
+    r.setValue("abc", forHTTPHeaderField: "Access-Token")
     return r
-}       
-imageView.kf.setImage(with: url, placeholder: nil, options: [.requestModifier(modifier)])
+}
+downloader.downloadImage(with: url, options: [.requestModifier(modifier)]) { 
+    result in
+    // ...
+}
+
+// This option also works for view extension methods.
+imageView.kf.setImage(with: url, options: [.requestModifier(modifier)])
+```
+
+#### Cancelling a download task
+
+If the downloading started, a `DownloadTask` will be returned. You can use it to cancel an on-going download task:
+
+```swift
+let task = downloader.downloadImage(with: url) { result in
+    // ...
+    case .failure(let error):
+        print(error.isTaskCancelled) // true
+    }
+
+}
+
+// After for a while, before download task finishes.
+task?.cancel()
+```
+
+If the task already finished when you call `task?.cancel()`, nothing will happen.
+
+Similar, the view extension methods also return `DownloadTask`. You can store and cancel it:
+
+```swift
+let task = imageView.kf.set(with: url)
+task?.cancel()
+```
+
+Or, you can call `cancelDownloadTask` on the image view to cancel the **current downloading task**:
+
+```swift
+let task1 = imageView.kf.set(with: url1)
+let task2 = imageView.kf.set(with: url2)
+
+imageView.kf.cancelDownloadTask()
+// `task2` will be cancelled, but `task1` is still running. 
+// However, the downloaded image for `task1` will not be set because the image view expects a result from `url2`.
 ```
 
 #### Authentication with `NSURLCredential`
+
+The `ImageDownloader` uses a default behavior (`.performDefaultHandling`) when receives a challenge from server. If you need to provide your own credentials, setup an `authenticationChallengeResponder`:
 
 ```swift
 // In ViewController
 ImageDownloader.default.authenticationChallengeResponder = self
 
 extension ViewController: AuthenticationChallengeResponsable {
-    func downloader(_ downloader: ImageDownloader,
-            didReceive challenge: URLAuthenticationChallenge,
-               completionHandler: (URLSession.AuthChallengeDisposition, URLCredential?) -> Void)
+
+    var disposition: URLSession.AuthChallengeDisposition { /* */ }
+    let credential: URLCredential? { /* */ }
+
+    func downloader(
+        _ downloader: ImageDownloader,
+        didReceive challenge: URLAuthenticationChallenge,
+        completionHandler: (URLSession.AuthChallengeDisposition, URLCredential?) -> Void)
     {
         // Provide your `AuthChallengeDisposition` and `URLCredential`
-        let disposition: URLSession.AuthChallengeDisposition = // ..
-        let credential: URLCredential? = //..
+        completionHandler(disposition, credential)
+    }
+
+    func downloader(
+        _ downloader: ImageDownloader,
+        task: URLSessionTask,
+        didReceive challenge: URLAuthenticationChallenge,
+        completionHandler: @escaping (URLSession.AuthChallengeDisposition, URLCredential?) -> Void)
+    {
+        // Provide your `AuthChallengeDisposition` and `URLCredential`
         completionHandler(disposition, credential)
     }
 }
 ```
 
-#### Check HTTP status code and determine whether it is valid
+#### Download timeout
+
+By default, the download timeout for a request is 15 seconds. To set it for the downloader:
 
 ```swift
-// In ViewController
-ImageDownloader.default.delegate = self
-
-extension ViewController: ImageDownloaderDelegate {
-    func isValidStatusCode(_ code: Int, for downloader: ImageDownloader) -> Bool {
-        return code == 200 || code == 202
-    }
-}
+// Set timeout to 1 minute.
+downloader.downloadTimeout = 60
 ```
 
-> An `invalidStatusCode` error will be raised if `false` is returned in this delegate method.
-
-#### Use your own session configuration in a downloader
+To define a timeout for a certain request, use a `.requestModifier`:
 
 ```swift
-let imageDownloader: ImageDownloader = //...
-
-// A configuration without persistent storage for caches is 
-// requsted for downloader working correctly. (Based on `URLSessionConfiguration.ephemeral`)
-imageDownloader.sessionConfiguration = //...
+let modifier = AnyModifier { request in
+    var r = request
+    r.timeoutInterval = 60
+    return r
+}
+downloader.downloadImage(with: url, options: [.requestModifier(modifier)])
 ```
 
 ### Processor
 
-`ImageProcessor` is more likly a transformer of image. It convert some data to an image or an image to another. You can supply a processor to `ImageDownloader`. The downloader will apply it to downloaded data/images, then send the processed images to the image view or cache if needed.
+`ImageProcessor` transforms an image (or data) to another image. You can provide a processor to `ImageDownloader` to apply it to the downloaded data. Then processed image will be sent to the image view and the cache.
 
 #### Use the default processor
 
@@ -368,21 +420,21 @@ imageView.kf.setImage(with: url)
 imageView.kf.setImage(with: url, options: [.processor(DefaultImageProcessor.default)])
 ```
 
-> `DefaultImageProcessor` converts downloaded data to a corresponded image object. PNG, JPEG and GIF are supported by default.
+> `DefaultImageProcessor` converts downloaded data to a corresponded image object. PNG, JPEG and GIF are supported.
 
-#### Built-in processors of Kingfisher
+#### Built-in processors
 
 ```swift
 // Round corner
 let processor = RoundCornerImageProcessor(cornerRadius: 20)
 
-// Resizing
-let processor = ResizingImageProcessor(referenceSize: CGSize(width: 100, height: 100))
+// Downsampling
+let processor = DownsamplingImageProcessor(size: CGSize(width: 100, height: 100))
 
 // Cropping
 let processor = CroppingImageProcessor(size: CGSize(width: 100, height: 100), anchor: CGPoint(x: 0.5, y: 0.5))
 
-// Blur with a radius
+// Blur
 let processor = BlurImageProcessor(blurRadius: 5.0)
 
 // Overlay with a color & fraction
@@ -403,33 +455,31 @@ let processor = BlendImageProcessor(blendMode: .darken, alpha: 1.0, backgroundCo
 // Compositing
 let processor = CompositingImageProcessor(compositingOperation: .darken, alpha: 1.0, backgroundColor: .lightGray)
 
+// Use the process in view extension methods.
 imageView.kf.setImage(with: url, options: [.processor(processor)])
 ```
 
-#### Concatenating processors
+#### Multiple processors
 
 ```swift
-// Blur and then make round corner
-let processor = BlurImageProcessor(blurRadius: 5.0) >> RoundCornerImageProcessor(cornerRadius: 20)
+// First blur the image, then make it round cornered.
+let processor = BlurImageProcessor(blurRadius: 4) >> RoundCornerImageProcessor(cornerRadius: 20)
 imageView.kf.setImage(with: url, options: [.processor(processor)])
-
-// `>>` equals the `append(another:)` method of `ImageProcessor`.
-// Above equals to:
-let processor = BlurImageProcessor(blurRadius: 5.0).append(RoundCornerImageProcessor(cornerRadius: 20))
 ```
 
-#### Create and use your own processor
+#### Creating your own processor
 
-Make a type adopting to `ImageProcessor` and implement `identifier` and `process`:
+Make a type conforming to `ImageProcessor` by implementing `identifier` and `process`:
 
 ```swift
 struct WebpProcessor: ImageProcessor {
+
     // `identifier` should be the same for processors with same properties/functionality
     // It will be used when storing and retrieving the image to/from cache.
     let identifier = "com.yourdomain.webpprocessor"
     
     // Convert input data/image to target image and return it.
-    func process(item: ImageProcessItem, options: KingfisherOptionsInfo) -> Image? {
+    func process(item: ImageProcessItem, options: KingfisherParsedOptionsInfo) -> Image? {
         switch item {
         case .image(let image):
             print("already an image")
@@ -442,11 +492,13 @@ struct WebpProcessor: ImageProcessor {
 
 // Then pass it to the `setImage` methods:
 let processor = WebpProcessor()
-let url = URL(string: "https://yourdomain.com/example.webp")
+let url = URL(string: "https://example.com/image.webp")
 imageView.kf.setImage(with: url, options: [.processor(processor)])
 ```
 
-#### Create a processor from `CIFilter`
+> `WebpFramework` is an external framework you may use to parse WebP data. Currently, Kingfisher does not support WebP image out of box.
+
+#### Creating a processor from `CIFilter`
 
 If you have a prepared `CIFilter`, you can create a processor quickly from it.
 
@@ -463,41 +515,6 @@ struct MyCIFilter: CIImageProcessor {
 }
 ```
 
-#### Use processor with `ImageCache`
-
-Kingfisher is smart enough to cache and get the processed images if you specified the correct `ImageProcessor` in option.
-
-Although the `process` method of a `ImageProcessor` is used to convert data or original image to another image. The `identifier` will be used when caching the processed images. 
-
-Without the `identifier`, Kingfisher will not be able to tell which is the correct image in cache (Think about you have to store two version of an image from the same url, one should be round cornered and another should be blurred. You need two different cache keys).
-
-When you use the extension methods of Kingfisher, please make sure to pass the `ImageProcessor` with options correctly, and Kingfisher will handle other things for you. However, there might be a chance that you need to interact with `ImageCache` yourself, for examle, to check whether a processed image already cached or not. In such situation, besides of passing in the key, you also need to supply the `identifier`:
-
-```swift
-let processor = WebpProcessor()
-let url = URL(string: "https://yourdomain.com/example.webp")
-imageView.kf.setImage(with: url, options: [.processor(processor)])
-
-// Later
-ImageCache.default.isImageCached(
-         forKey: url.cacheKey, 
-         processorIdentifier: processor.identifier)
-```
-
-#### Cache original image while using a processor
-
-If you are trying to process a same image with multiple processors, it may be worth to pass `.cacheOriginalImage` as an option. This will store the original downloaded image to cache as well:
-
-```swift
-let p = MyProcessor()
-imageView.kf.setImage(with: url, options: [.processor(p), .cacheOriginalImage])
-```
-
-Kingfisher will now try to get the image at `url`, apply processor `p` on it, then store both original image and the processed one to cache.
- 
-When retrieving an image (by `ImageView` extension or `KingfisherManager`), Kingfisher will firstly check the version exactly matches input processor. If not found, Kingfisher will turn to get the original image and then apply processor on it (and of course store it to cache). By this mean, there is no need to access the Internet and it could bring a great performance. At last, if neither the processed image nor the original image could be found in cache, a downloading will be started and followed a processing phase.
-
-
 ### Serializer
 
 `CacheSerializer` will be used to convert some data to an image object for retrieving from disk cache and vice versa for storing to disk cache.
@@ -513,11 +530,11 @@ imageView.kf.setImage(with: url, options: [.cacheSerializer(DefaultCacheSerializ
 
 > `DefaultCacheSerializer` converts cached data to a corresponded image object and vice versa. PNG, JPEG and GIF are supported by default.
 
-#### Format Indicated Cache
+#### Serializer to force a format
 
-If you need to specify what the format of image should be, use `FormatIndicatedCacheSerializer`. It provided serializers for all built-in supported format: `FormatIndicatedCacheSerializer.png`, `FormatIndicatedCacheSerializer.jpeg` and `FormatIndicatedCacheSerializer.gif`.
+To specify a certain format an image should be, use `FormatIndicatedCacheSerializer`. It provides serializers for all built-in supported format: `FormatIndicatedCacheSerializer.png`, `FormatIndicatedCacheSerializer.jpeg` and `FormatIndicatedCacheSerializer.gif`.
 
-By default (`DefaultCacheSerializer`), Kingfisher will respect the input image format and try to keep it unchanged. However, there are some exceptions. A common case is that when you using a `RoundCornerImageProcessor`, you may always want the alpha channel. If your original image is jpg, you may want to set the png serializer instead:
+By using the `DefaultCacheSerializer`, Kingfisher will respect the input image data format and try to keep it unchanged. However, there are some exceptions. A common case is that when you using a `RoundCornerImageProcessor`, you may always want the alpha channel (for the corner part). If your original image is JPEG, you may want to set the png serializer instead:
 
 ```swift
 let roundCorner = RoundCornerImageProcessor(cornerRadius: 20)
@@ -527,9 +544,9 @@ imageView.kf.setImage(with: url,
 )
 ```
 
-#### Create and use your own serializer
+#### Creating your own serializer
 
-Make a type adopting to `CacheSerializer` and implement `data(with:original:)` and `image(with:options:)`:
+Make a type conforming to `CacheSerializer` by implementing `data(with:original:)` and `image(with:options:)`:
 
 ```swift
 struct WebpCacheSerializer: CacheSerializer {
@@ -537,7 +554,7 @@ struct WebpCacheSerializer: CacheSerializer {
         return WebpFramework.webpData(of: image)
     }
     
-    func image(with data: Data, options: KingfisherOptionsInfo?) -> Image? {
+    func image(with data: Data, options: KingfisherParsedOptionsInfo?) -> Image? {
         return WebpFramework.createImage(from: webpData)
     }
 }
@@ -553,7 +570,7 @@ imageView.kf.setImage(with: url, options: [.cacheSerializer(serializer)])
 You could prefetch some images and cache them before you display them on the screen. This is useful when you know a list of image resources you know they would probably be shown later.
 
 ```swift
-let urls = ["http://example.com/image1.jpg", "http://example.com/image2.jpg"]
+let urls = ["https://example.com/image1.jpg", "https://example.com/image2.jpg"]
            .map { URL(string: $0)! }
 let prefetcher = ImagePrefetcher(urls: urls) {
     skippedResources, failedResources, completedResources in
@@ -566,9 +583,9 @@ imageView.kf.setImage(with: urls[0])
 anotherImageView.kf.setImage(with: urls[1])
 ```
 
-### Use `Prefetcher` with `UICollectionView` or `UITableView`
+#### Using `ImagePrefetcher` with `UICollectionView` or `UITableView`
 
-In iOS 10, Apple introduced a cell prefetching behavior. It could work seamlessly with Kingfisher's `ImagePrefetcher`.
+From iOS 10, Apple introduced a cell prefetching behavior. It could work seamlessly with Kingfisher's `ImagePrefetcher`.
 
 ```swift
 override func viewDidLoad() {
@@ -586,7 +603,201 @@ extension ViewController: UICollectionViewDataSourcePrefetching {
 
 See [WWDC 16 - Session 219](https://developer.apple.com/videos/play/wwdc2016/219/) for more about changing of it in iOS 10.
 
-### Animated GIF
+### ImageDataProvider
+
+Instead of downloading an image from network, Kingfisher also supports to set image from a data provider. This is useful when you have local data for images. At the same time, you want to use Kingfisher's options to process and manage them.
+
+#### Image from local file
+
+`LocalFileImageDataProvider` is a type conforming to `ImageDataProvider`. It is used to load an image from a local file URL:
+
+```swift
+let url = URL(fileURLWithPath: path)
+let provider = LocalFileImageDataProvider(fileURL: url)
+imageView.kf.setImage(with: provider)
+```
+
+You can also pass options to it:
+
+```swift
+let processor = RoundCornerImageProcessor(cornerRadius: 20)
+imageView.kf.setImage(with: provider, options: [.processor(processor)])
+```
+
+#### Creating your own image data provider
+
+In Kingfisher, we also have a `Base64ImageDataProvider` to load image from a Base64 string and a general purpose `RawImageDataProvider` to provide an image from any raw data.
+
+If you want to create your own image data provider type, conform to `ImageDataProvider` protocol by implementing a `cacheKey` and a `data(handler:)` method to provide image data:
+
+```swift
+struct UserNameLetterIconImageProvider: ImageDataProvider {
+    var cacheKey: String { return letter }
+    let letter: String
+    
+    init(userNameFirstLetter: String) {
+        self.letter = userNameFirstLetter
+    }
+    
+    func data(handler: @escaping (Result<Data, Error>) -> Void) {
+        
+        // You can ignore these detail below.
+        // It generates some data for an image with `letter` being rendered in center.
+
+        let letter = self.letter as NSString
+        let rect = CGRect(x: 0, y: 0, width: 250, height: 250)
+        let renderer = UIGraphicsImageRenderer(size: rect.size)
+        let data = renderer.pngData { context in
+            UIColor.black.setFill()
+            context.fill(rect)
+            
+            let attributes = [
+                NSAttributedString.Key.foregroundColor: UIColor.white,
+                                      .font: UIFont.systemFont(ofSize: 200)
+            ]
+            
+            let textSize = letter.size(withAttributes: attributes)
+            let textRect = CGRect(
+                x: (rect.width - textSize.width) / 2,
+                y: (rect.height - textSize.height) / 2,
+                width: textSize.width,
+                height: textSize.height)
+            letter.draw(in: textRect, withAttributes: attributes)
+        }
+
+        // Provide the image data in `handler`.
+        handler(.success(data))
+    }
+}
+
+// Set image for user "John"
+let provider = UserNameLetterIconImageProvider(userNameFirstLetter: "J")
+imageView.kf.setImage(with: provider)
+```
+
+Maybe you have already noticed, the `data(handler:)` contains a callback to you. You can provide the image data in an asynchronous way from another thread, if it is too heavy in the main thread.
+
+### Indicator
+
+#### Using an image as the indicator
+
+```swift
+let path = Bundle.main.path(forResource: "loader", ofType: "gif")!
+let data = try! Data(contentsOf: URL(fileURLWithPath: path))
+
+imageView.kf.indicatorType = .image(imageData: data)
+imageView.kf.setImage(with: url)
+```
+
+#### Using a customized view
+
+```swift
+struct MyIndicator: Indicator {
+    let view: UIView = UIView()
+    
+    func startAnimatingView() { view.isHidden = false }
+    func stopAnimatingView() { view.isHidden = true }
+    
+    init() {
+        view.backgroundColor = .red
+    }
+}
+
+let i = MyIndicator()
+imageView.kf.indicatorType = .custom(indicator: i)
+```
+
+#### Updating your own indicator with percentage
+
+```swift
+imageView.kf.setImage(with: url, progressBlock: {
+    receivedSize, totalSize in
+    let percentage = (Float(receivedSize) / Float(totalSize)) * 100.0
+    print("downloading progress: \(percentage)%")
+    myIndicator.percentage = percentage
+})
+```
+
+The `progressBlock` will be only called if your server response contains the "Content-Length" in header.
+
+### Other options
+
+#### Skipping cache searching, force downloading image again 
+
+```swift
+imageView.kf.setImage(with: url, options: [.forceRefresh])
+```
+
+#### Only search cache for the image, do not download if not existing
+
+This makes your app to an "offline" mode.
+
+```swift
+imageView.kf.setImage(with: url, options: [.onlyFromCache])
+```
+
+If the image is not existing in cache, a `.cacheError` with `.imageNotExisting` reason will be raised.
+
+#### Loading disk file synchronously
+
+By default, all operations, including disk cache loading, are asynchronous for performance. Sometimes, you may want to reload an image (in table view, for example). If the cached images only exist in disk cache, you will find a flickering. That is because the image setting is dispatched to an I/O queue first. When the image loading/processing finished, it is dispatched back to main queue asynchronously.
+
+To change this behavior and get rid of the flickering, you can pass `.loadDiskFileSynchronously` when reloading:
+
+```swift
+let options: [KingfisherOptionsInfo]? = isReloading ? [.loadDiskFileSynchronously] : nil
+imageView.kf.set(with: image, options: options)
+```
+
+#### Waiting for cache finishing
+
+Storing images to disk cache is an asynchronous operation. However, it is not required to be done before we can set the image view and call the completion handler in view extension methods. In other word, the disk cache may not exist yet in the completion handler below:
+
+```swift
+imageView.kf.setImage(with: url) { _ in
+    ImageCache.default.retrieveImageInDiskCache(forKey: url.cacheKey) { result in
+        switch result {
+        case .success(let image):
+            // `image` might be `nil` here.
+        case .failure: break
+        }
+    }
+}
+```
+
+This is not a problem for most use cases. However, if your logic depends on the existing of disk cache, pass `.waitForCache` as an option. Kingfisher will then wait until the disk cache finishes before calling the handler:
+
+```swift
+imageView.kf.setImage(with: url, options: [.waitForCache]) { _ in
+    ImageCache.default.retrieveImageInDiskCache(forKey: url.cacheKey) { result in
+        switch result {
+        case .success(let image):
+            // `image` exists.
+        case .failure: break
+        }
+    }
+}
+```
+
+This is only for disk image cache, which involves to async I/O. For memory cache, everything goes synchronously, so the image should be always in memory cache.
+
+#### For `UIButton` & `NSButton`
+
+```swift
+let uiButton: UIButton = //...
+uiButton.kf.setImage(with: url, for: .normal)
+uiButton.kf.setBackgroundImage(with: url, for: .normal)
+
+let nsButton: NSButton = //...
+nsButton.kf.setImage(with: url)
+nsButton.kf.setAlternateImage(with: url)
+```
+
+### Animated Images
+
+Kingfisher supports to display GIF images.
+
+#### Loading a GIF
 
 ```swift
 let imageView: UIImageView = ...
@@ -600,31 +811,109 @@ let imageView = AnimatedImageView()
 imageView.kf.setImage(with: URL(string: "your_large_animated_gif_image_url")!)
 ```
 
-### Only load the first frame from GIF
+#### Only load the first frame from GIF
 
 ```swift
-imageView.kf.setImage(with: URL(string: "your_animated_gif_image_url")!, 
-                   options: [.onlyLoadFirstFrame])
+imageView.kf.setImage(
+    with: URL(string: "your_animated_gif_image_url")!, 
+    options: [.onlyLoadFirstFrame])
 ```
 
 It will be useful when you just want to display a static preview of the first frame from a GIF image.
 
-### Useful image extensions
+### Performance Tips
 
-Some processor/filter code is exposed, that means you can apply it seperately on an image regardless where it comes from. They are listed as below.
+#### Cancelling unnecessary downloading tasks
+
+Once a downloading task initialized, even when you set another URL to the image view, that task will continue until finishes.
 
 ```swift
-extension Image {
-    public func kf.image(withRoundRadius radius: CGFloat, fit size: CGSize, scale: CGFloat) -> Image { }
-    public func kf.resize(to size: CGSize) -> Image { }
-    public func kf.blurred(withRadius radius: CGFloat) -> Image { }
-    public func kf.overlaying(with color: Color, fraction: CGFloat) -> Image { }
-    public func kf.tinted(with color: Color) -> Image { }
-    public func kf.adjusted(brightness: CGFloat, contrast: CGFloat, saturation: CGFloat, inputEV: CGFloat) -> Image { }
-    public func kf.apply(_ filter: Filter) -> Image { }
+imageView.kf.setImage(with: url1) { result in 
+    // `result` is `.failure(.imageSettingError(.notCurrentSourceTask))`
+    // But the download (and cache) is done.
+}
+
+// Set again immediately.
+imageView.kf.setImage(with: url2) { result in 
+    // `result` is `.success`
 }
 ```
 
-Please also see the full [API Reference](http://onevcat.github.io/Kingfisher/) to find out more.
+Although setting for `url1` results in a `.failure` since the setting task was overridden by `url2`, the download task itself is finished. The downloaded image data is also processed and cached.
 
+The downloading and caching operation for image at `url1` is not free, it costs network, CPU time, memory and also, battery. 
 
+In most cases, it worths to do that. Since there is a chance that the image be shown to user again. But if you are sure that you do not need the image from `url1`, you can cancel the downloading before starting another one:
+
+```swift
+imageView.kf.setImage(with: ImageLoader.sampleImageURLs[8]) { result in
+    // `result` is `.failure(.requestError(.taskCancelled))`
+    // Now the download task is cancelled.
+}
+
+imageView.kf.cancelDownloadTask()
+imageView.kf.setImage(with: ImageLoader.sampleImageURLs[9]) { result in
+    // `result` is `.success`
+}
+```
+
+This technology sometimes is useful in a table view or collection view. When users scrolling the list fast, maybe quite a lot of image downloading tasks would be created. You can cancel unnecessary tasks in the `didEndDisplaying` delegate method:
+
+```swift
+func collectionView(
+    _ collectionView: UICollectionView,
+    didEndDisplaying cell: UICollectionViewCell,
+    forItemAt indexPath: IndexPath)
+{
+    // This will cancel the unfinished downloading task when the cell disappearing.
+    cell.imageView.kf.cancelDownloadTask()
+}
+```
+
+#### Using processor with `ImageCache`
+
+Kingfisher is smart enough to cache the processed images and then get it back if you specify the correct `ImageProcessor` in option. Each `ImageProcessor` contains an `identifier`. It is used when caching the processed images.
+
+Without the `identifier`, Kingfisher will not be able to tell which is the correct image in cache. Think about the case you have to store two versions of an image from the same url, one should be round cornered and another should be blurred. You need two different cache keys. In all Kingfisher's built-in image processors, the identifier will be determined by the kind of processor, combined with its parameters for each instance. For example, a round corner processor with 20 as its corner radius might have an `identifier` as `round-corner-20`, while a 40 radius one's could be `round-corner-40`. (Just for demonstrating, they are not that simple value in real)
+
+So, when you create your own processor, you need to make sure that you provide a different `identifier` for any different processor instance, with its parameter considered. This helps the processors work well with cache. Furthermore, it prevents unnecessary downloading and processing.
+
+#### Cache original image when using a processor
+
+If you are trying to do one of these:
+
+1. Process a same image with different processors to get different versions of the image.
+2. Process an image with a processor other than the default one, and later need to display the original image.
+
+It worths passing `.cacheOriginalImage` as an option. This will store the original downloaded image to cache as well:
+
+```swift
+let p1 = MyProcessor()
+imageView.kf.setImage(with: url, options: [.processor(p1), .cacheOriginalImage])
+```
+
+Both the processed image by `p1` and the original downloaded image will be cached. Later, when you process with another processor:
+
+```swift
+let p2 = AnotherProcessor()
+imageView.kf.setImage(with: url, options: [.processor(p2)])
+```
+
+The processed image for `p2` is not in cache yet, but Kingfisher now has a chance to check whether the original image for `url` being in cache or not. Instead of downloading the image again, Kingfisher will reuse the original image and then apply `p2` on it directly.
+
+#### Using `DownsamplingImageProcessor` for high resolution images
+
+Think about the case we want to show some large images in a table view or a collection view. In ideal world, we expect to get smaller thumbnails for them, to reduce downloading time and memory use. But in real world, maybe your server doesn't prepare such a thumbnail version for you. The newly added `DownsamplingImageProcessor` rescues. It downsamples the high resolution images to a certain size before loading to memory:
+
+```swift
+imageView.kf.setImage(
+    with: resource,
+    placeholder: placeholderImage,
+    options: [
+        .processor(DownsamplingImageProcessor(size: imageView.size)),
+        .scaleFactor(UIScreen.main.scale),
+        .cacheOriginalImage
+    ])
+```
+
+Typically, `DownsamplingImageProcessor` is used with `.scaleFactor` and `.cacheOriginalImage`. It provides a reasonable image pixel scale for your UI, and prevent future downloading by caching the original high resolution image.
