@@ -29,6 +29,7 @@
 ## Information
 
 * [Change Log](https://github.com/onevcat/Kingfisher/blob/master/CHANGELOG.md)
+* [Donate](https://opencollective.com/kingfisher#backer)
 
 ## Outdated
 
