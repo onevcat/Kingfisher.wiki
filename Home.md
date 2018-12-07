@@ -1,15 +1,30 @@
 ![](https://raw.githubusercontent.com/onevcat/Kingfisher/master/images/logo.png)
 
-> #### A lightweight and pure Swift implemented library for downloading and caching image from the web.
+> #### A powerful and pure Swift implemented library for downloading and caching image from the web.
 
 ## Getting Started
 
 * [Getting Started with Kingfisher](https://github.com/onevcat/Kingfisher/wiki/Getting-Started-with-Kingfisher)
-    * [Install Kingfisher](https://github.com/onevcat/Kingfisher/wiki/Installation-Guide)
-    * [Cheat Sheet](https://github.com/onevcat/Kingfisher/wiki/Cheat-Sheet)
+* [Install Kingfisher](https://github.com/onevcat/Kingfisher/wiki/Installation-Guide)
+* [Cheat Sheet](https://github.com/onevcat/Kingfisher/wiki/Cheat-Sheet)
+    * [Most common tasks](https://github.com/onevcat/Kingfisher/wiki/Cheat-Sheet#most-common-tasks)
+    * [Cache](https://github.com/onevcat/Kingfisher/wiki/Cheat-Sheet#cache)
+    * [Downloader](https://github.com/onevcat/Kingfisher/wiki/Cheat-Sheet#downloader)
+    * [Processor](https://github.com/onevcat/Kingfisher/wiki/Cheat-Sheet#processor)
+    * [Serializer](https://github.com/onevcat/Kingfisher/wiki/Cheat-Sheet#serializer)
+    * [Prefetch](https://github.com/onevcat/Kingfisher/wiki/Cheat-Sheet#prefetch)
+    * [ImageDataProvider](https://github.com/onevcat/Kingfisher/wiki/Cheat-Sheet#prefetch)
+    * [Indicator](https://github.com/onevcat/Kingfisher/wiki/Cheat-Sheet#indicator)
+    * [Other Options](https://github.com/onevcat/Kingfisher/wiki/Cheat-Sheet#other-options)
+    * [Animated Images](https://github.com/onevcat/Kingfisher/wiki/Cheat-Sheet#animated-images)
+    * [Performance Tips](https://github.com/onevcat/Kingfisher/wiki/Cheat-Sheet#performance-tips)
 * [API Reference](http://onevcat.github.io/Kingfisher/)
 
 ## Migration Guide
+
+* [5.0 Migration Guide](https://github.com/onevcat/Kingfisher/wiki/Kingfisher-5.0-Migration-Guide)
+
+### Outdated
 
 * 4.0 Migration - Source compatible with 3.0, just Swift version update. Please ensure there is no warning before upgrading to Kingfisher 4.
 * [3.0 Migration Guide](https://github.com/onevcat/Kingfisher/wiki/Kingfisher-3.0-Migration-Guide)
