@@ -1,6 +1,6 @@
 ![](https://raw.githubusercontent.com/onevcat/Kingfisher/master/images/logo.png)
 
-> #### A powerful and pure Swift implemented library for downloading and caching image from the web.
+> #### A powerful and pure Swift library for downloading and caching image from the web.
 
 ## Getting Started
 

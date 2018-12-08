@@ -1,6 +1,6 @@
 ![](https://raw.githubusercontent.com/onevcat/Kingfisher/master/images/logo.png)
 
-Kingfisher is a lightweight, pure-Swift library for downloading and caching images from the web. This project is heavily inspired by the popular [SDWebImage](https://github.com/rs/SDWebImage). It provides you a chance to use a pure-Swift alternative in your next app.
+Kingfisher is a powerful, pure-Swift library for downloading and caching images from the web. It provides you a chance to use a pure-Swift alternative in your next app.
 
 ## Features
 
@@ -14,7 +14,7 @@ Kingfisher is a lightweight, pure-Swift library for downloading and caching imag
 - [x] Extensions for `UIImageView`, `NSImage` and `UIButton` to directly set an image from a URL.
 - [x] Built-in transition animation when setting images.
 - [x] Customizable placeholder and indicator while loading images.
-- [x] Extensible image processing and image format supported.
+- [x] Extensible image processing and image format support.
 
 ### Kingfisher 101
 
@@ -25,18 +25,18 @@ let url = URL(string: "https://example.com/image.png")
 imageView.kf.setImage(with: url)
 ```
 
-Kingfisher will download the image from `url`, send it to both memory cache and disk cache, and display it in `imageView`. When you set with the same URL later, the image will be retrieved from cache and shown immediately.
+Kingfisher will download the image from `url`, send it to both memory cache and disk cache, and display it in `imageView`. When you set with the same URL later, the image will be retrieved from the cache and shown immediately.
 
 ### A More Advanced Example
 
 With the powerful options, you can do hard tasks with Kingfisher in a simple way. For example, the code below: 
 
-1. Downloads a high resolution image.
+1. Downloads a high-resolution image.
 2. Downsamples it to match the image view size.
 3. Makes it round cornered with a given radius.
 4. Shows a system indicator and a placeholder image while downloading.
 5. When prepared, it animates the small thumbnail image with a "fade in" effect. 
-6. The the original large image is also cached to disk for later use, to get rid of downloading it again in a detail view.
+6. The original large image is also cached to disk for later use, to get rid of downloading it again in a detail view.
 7. A console log is printed when the task finishes, either for success or failure.
 
 ```swift
@@ -80,7 +80,7 @@ To learn the using Kingfisher by more examples, take a look at the [Cheat Sheet]
 
 If you are using an even earlier version, see the guides below to know the steps for migrating.
 
-> - Kingfisher 4.0 Migration - Kingfisher 3.x should be source compatible to Kingfisher 4. The reason for a major update is that we need to specify the Swift version explicitly for Xcode. All deprecated methods in Kingfisher 3 has been removed, so please ensure you have no warning left before you migrate from Kingfisher 3 to Kingfisher 4. If you have any trouble in migrating, please open an issue to discuss.
+> - Kingfisher 4.0 Migration - Kingfisher 3.x should be source compatible with Kingfisher 4. The reason for a major update is that we need to specify the Swift version explicitly for Xcode. All deprecated methods in Kingfisher 3 have been removed, so please ensure you have no warning left before you migrate from Kingfisher 3 to Kingfisher 4. If you have any trouble in migrating, please open an issue to discuss.
 > - [Kingfisher 3.0 Migration](https://github.com/onevcat/Kingfisher/wiki/Kingfisher-3.0-Migration-Guide) - If you are upgrading to Kingfisher 3.x from an earlier version, please read this for more information.
 
 ## Next Steps
