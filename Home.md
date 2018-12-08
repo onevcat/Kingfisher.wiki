@@ -22,6 +22,7 @@
 
 ## Migration Guide
 
+* [What's new in Kingfisher 5](https://github.com/onevcat/Kingfisher/wiki/New-In-Kingfisher-5)
 * [5.0 Migration Guide](https://github.com/onevcat/Kingfisher/wiki/Kingfisher-5.0-Migration-Guide)
 
 ### Outdated

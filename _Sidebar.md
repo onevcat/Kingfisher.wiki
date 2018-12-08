@@ -15,8 +15,10 @@
     * [Animated Images](https://github.com/onevcat/Kingfisher/wiki/Cheat-Sheet#animated-images)
     * [Performance Tips](https://github.com/onevcat/Kingfisher/wiki/Cheat-Sheet#performance-tips)
 * [API Reference](http://onevcat.github.io/Kingfisher/)
+
 ## Migration Guide
 
+* [What's new in Kingfisher 5](https://github.com/onevcat/Kingfisher/wiki/New-In-Kingfisher-5)
 * [5.0 Migration Guide](https://github.com/onevcat/Kingfisher/wiki/Kingfisher-5.0-Migration-Guide)
 
 ## Communication
