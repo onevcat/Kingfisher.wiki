@@ -181,7 +181,7 @@ var tasks: [DownloadTask] = [
 tasks.forEach { $0.cancel() }
 ```
 
-#### `ImageProcessor` conformance
+#### `ImageProcessor` Conformance
 
 If you created your own `ImageProcessor` or `CacheSerializer` types, you may find that they are now not compiling. This is because the method signature of `process(item:options:)` and `image(with:options:)` changed a bit. Now, the method accepts a `KingfisherParsedOptionsInfo` option instead of the original `KingfisherOptionsInfo`. So just change the type should make your code compile again:
 
@@ -195,6 +195,41 @@ func image(with data: Data, options: KingfisherOptionsInfo) -> Image? { /* */ }
 // Now
 func process(item: ImageProcessItem, options: KingfisherParsedOptionsInfo) -> Image? { /* */ }
 func image(with data: Data, options: KingfisherParsedOptionsInfo) -> Image? { /* */ }
+```
+
+#### `kf` Namespace
+
+Kingfisher provides a `kf` namespace when using extension methods:
+
+```swift
+imageView.kf.setImage(with: url)
+```
+
+In version 4, `kf` returned a `class` value, so you can set its properties on it without considering the mutability:
+
+```swift
+// Works in version 4. But not 5.
+let imageView = UIImageView()
+imageView.kf.indicatorType = .activity
+```
+
+Now in version 5, `kf` returns a `struct` instead for better performance. That means you cannot set for a immutable variable declared with `let` anymore. Instead, you need to change it to `var`:
+
+```swift
+// Works in version 5.
+var imageView = UIImageView()
+imageView.kf.indicatorType = .activity
+```
+
+Similar, if you were defining an extension to manipulate `kf`, you need to make the value a `var` first:
+
+```swift
+extension UIImageView {
+    func setupIndicatorType() {
+        var kf = self.kf
+        kf.indicatorType = .activity
+    }
+}
 ```
 
 #### Other Minor Changes
