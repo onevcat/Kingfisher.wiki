@@ -56,7 +56,8 @@ github "onevcat/Kingfisher" ~> 5.0
 Then, run the following command to build the Kingfisher framework:
 
 ``` bash
-$ carthage update
+$ carthage update Kingfisher --platform iOS
+# Or `--platform macOS`, `--platform tvOS`, `--platform watchOS`
 ```
 
 At last, you need to set up your Xcode project manually to add the Kingfisher framework:
