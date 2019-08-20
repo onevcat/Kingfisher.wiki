@@ -534,7 +534,7 @@ imageView.kf.setImage(with: url, options: [.cacheSerializer(DefaultCacheSerializ
 
 To specify a certain format an image should be, use `FormatIndicatedCacheSerializer`. It provides serializers for all built-in supported format: `FormatIndicatedCacheSerializer.png`, `FormatIndicatedCacheSerializer.jpeg` and `FormatIndicatedCacheSerializer.gif`.
 
-By using the `DefaultCacheSerializer`, Kingfisher will respect the input image data format and try to keep it unchanged. However, there are some exceptions. A common case is that when you using a `RoundCornerImageProcessor`, you may always want the alpha channel (for the corner part). If your original image is JPEG, you may want to set the png serializer instead:
+By using the `DefaultCacheSerializer`, Kingfisher respects the input image data format and try to keep it unchanged. However, sometimes this default behavior might be not what you want. A common case is that, when you using a `RoundCornerImageProcessor`, in most cases maybe you want to have an alpha channel (for the corner part). If your original image is JPEG, the alpha channel would be lost when storing to disk. In this case, you may also want to set the png serializer to force converting the images to PNG:
 
 ```swift
 let roundCorner = RoundCornerImageProcessor(cornerRadius: 20)
