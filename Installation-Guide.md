@@ -6,6 +6,18 @@ Kingfisher supports from Swift 4 from [version 5.0](https://github.com/onevcat/K
 
 ## Installation
 
+> To install Kingfisher to a SwiftUI app, check the [SwiftUI Support](https://github.com/onevcat/Kingfisher/wiki/SwiftUI-Support) page instead.
+
+### Swift Package Manager
+
+From Xcode 11, you can use [Swift Package Manager](https://swift.org/package-manager/) to add Kingfisher to your project.
+
+1. In the "Swift Packages" tab of your project inspector, enter "https://github.com/onevcat/Kingfisher.git" in the "Choose Package Repository"
+2. In the next page, specify the version resolving rule as "Up to Next Major" with "5.8.0" as its earliest version.
+3. After Xcode checking out the source and resolving the version, you can add the "Kingfisher" library and add it to your app target.
+
+![](https://user-images.githubusercontent.com/1019875/65651841-a3186f00-e04a-11e9-90df-22f379c5ccfa.png)
+
 ### CocoaPods
 
 [CocoaPods](http://cocoapods.org) is a dependency manager for Cocoa projects. You can install it with the following command:
@@ -81,8 +93,6 @@ At last, you need to set up your Xcode project manually to add the Kingfisher fr
   ```
   $(BUILT_PRODUCTS_DIR)/$(FRAMEWORKS_FOLDER_PATH)/Kingfisher.framework
   ```
-
-In step 3 and 4, you may choose another framework (like `Kingfisher-macOS.framework`) if you are working for a different platform. For more information about how to use Carthage, please see its [project page](https://github.com/Carthage/Carthage).
 
 ### Manually
 
