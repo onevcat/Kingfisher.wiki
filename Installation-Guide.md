@@ -14,7 +14,7 @@ From Xcode 11, you can use [Swift Package Manager](https://swift.org/package-man
 
 1. Select File > Swift Packages > Add Package Dependency. Enter `https://github.com/onevcat/Kingfisher.git` in the "Choose Package Repository" dialog.
 2. In the next page, specify the version resolving rule as "Up to Next Major" with "5.8.0" as its earliest version.
-3. After Xcode checking out the source and resolving the version, you can add the "Kingfisher" library and add it to your app target.
+3. After Xcode checking out the source and resolving the version, you can choose the "Kingfisher" library and add it to your app target.
 
 ![](https://user-images.githubusercontent.com/1019875/65651841-a3186f00-e04a-11e9-90df-22f379c5ccfa.png)
 
@@ -66,6 +66,8 @@ To integrate Kingfisher into your Xcode project using Carthage, specify it in yo
 ``` ogdl
 github "onevcat/Kingfisher" ~> 5.0
 ```
+
+> To build Kingfisher 5.8.0 or later with Carthage, you need Xcode 11 or later. If you have to use Xcode 10 for a while, please use version 5.7.1 by changing `~> 5.0` to `== 5.7.1`.
 
 Then, run the following command to build the Kingfisher framework:
 

@@ -17,8 +17,10 @@
     * [Indicator](https://github.com/onevcat/Kingfisher/wiki/Cheat-Sheet#indicator)
     * [Other Options](https://github.com/onevcat/Kingfisher/wiki/Cheat-Sheet#other-options)
     * [Animated Images](https://github.com/onevcat/Kingfisher/wiki/Cheat-Sheet#animated-images)
+    * [SwiftUI](https://github.com/onevcat/Kingfisher/wiki/Cheat-Sheet#swiftui)
     * [Performance Tips](https://github.com/onevcat/Kingfisher/wiki/Cheat-Sheet#performance-tips)
-* [API Reference](http://onevcat.github.io/Kingfisher/)
+* [SwiftUI Support](https://github.com/onevcat/Kingfisher/wiki/SwiftUI-Support)
+* [API Reference](https://onevcat.github.io/Kingfisher/)
 
 ## Migration Guide
 
