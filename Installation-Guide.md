@@ -10,7 +10,11 @@ Kingfisher supports from Swift 4 from [version 5.0](https://github.com/onevcat/K
 
 ### Swift Package Manager
 
-From Xcode 11, you can use [Swift Package Manager](https://swift.org/package-manager/) to add Kingfisher to your project.
+### Caution
+
+In Xcode 11.2, Swift Package Manager is broken when linking a generic type. Installing Kingfisher through SPM will trigger a runtime crash, so please choose other installation methods until Apple can give it a fix. See [#1330](https://github.com/onevcat/Kingfisher/issues/1330) for more.
+
+~~From Xcode 11, you can use [Swift Package Manager](https://swift.org/package-manager/) to add Kingfisher to your project.~~
 
 1. Select File > Swift Packages > Add Package Dependency. Enter `https://github.com/onevcat/Kingfisher.git` in the "Choose Package Repository" dialog.
 2. In the next page, specify the version resolving rule as "Up to Next Major" with "5.8.0" as its earliest version.
