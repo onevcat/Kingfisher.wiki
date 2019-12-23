@@ -27,6 +27,13 @@ Both Kingfisher and KingfisherSwiftUI will be built when you run `carthage updat
 `KFImage` wraps core features of Kingfisher to a Swift compatible `View`. Using `KFImage` is simple:
 
 ```swift
+import SwiftUI
+
+// If you are using SPM or Carthage, the SwiftUI support is defined in a new module.
+import KingfisherSwiftUI
+// If you are using CocoaPods, in which the SwiftUI support is defined in the same module.
+import struct Kingfisher.KFImage
+
 struct ContentView: View {
     let url = URL(
         string: "https://github.com/onevcat/Kingfisher/blob/master/images/kingfisher-1.jpg?raw=true"
@@ -37,7 +44,13 @@ struct ContentView: View {
 }
 ```
 
-It downloads the target `url`, and displays it in a SwiftUI.Image internally. At the same time, it stores the downloaded image in both memory cache and disk cache. When you set the same URL with `KFImage`, it will be loaded from the cache.
+> Kingfisher contains some general purpose types like `Kingfisher.Image` and `Kingfisher.View`. If you import the whole
+> SwiftUI and Kingfisher at the same time, you will suffer from a name conflicting. To solve that, only import the 
+> necessary types from Kingfisher, such as `import struct Kingfisher.KFImage` or `import class Kingfisher.KingfisherManager`.
+
+The code above will download the target `url`, and displays it in a SwiftUI.Image internally. At the same time, it 
+stores the downloaded image in both memory cache and disk cache. When you set the same URL with `KFImage`, it will be 
+loaded from the cache.
 
 `KFImage` provides similar modifiers as `SwiftUI.Image`. Normally, you may want to specify a frame for the image:
 
