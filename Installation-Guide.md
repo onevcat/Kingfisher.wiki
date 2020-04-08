@@ -100,7 +100,7 @@ From Xcode 11, you can use [Swift Package Manager](https://swift.org/package-man
 
 If you encounter any problem or have a question on adding package to an Xcode project, I suggest the [Adding Package Dependencies to Your App](https://developer.apple.com/documentation/xcode/adding_package_dependencies_to_your_app) guide article from Apple.
 
-> From Xcode 11.4, if you want to import Kingfisher to multiple targets, you may encounter an error. Please check #1426 to solve it.
+From Xcode 11.4, if you want to import Kingfisher to multiple targets, you may encounter an error. Please check [#1426](https://github.com/onevcat/Kingfisher/pull/1426) to solve it.
 
 
 ### Manually
