@@ -91,6 +91,12 @@ We prepared a [wiki page](https://github.com/onevcat/Kingfisher/wiki). You can f
 * [Cheat Sheet](https://github.com/onevcat/Kingfisher/wiki/Cheat-Sheet)- Curious about what Kingfisher could do and how would it look like when used in your project? See this page for useful code snippets. If you are already familiar with Kingfisher, you could also learn new tricks to improve the way you use Kingfisher!
 * [API Reference](http://onevcat.github.io/Kingfisher/) - Lastly, please remember to read the full whenever you may need a more detailed reference.
 
+## Tutorial
+
+Here is an excellent tutorial to help you get started with Kingfisher. Thank you [@rebeloper](https://github.com/rebeloper) for creating this!
+
+[![](https://user-images.githubusercontent.com/2488011/81195114-182b2a00-8fc6-11ea-9c3a-b6433858cba3.jpeg)](https://youtu.be/5_oiKPCplew)
+
 ## Other
 
 ### Future of Kingfisher
