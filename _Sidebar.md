@@ -11,6 +11,7 @@
     * [Prefetch](https://github.com/onevcat/Kingfisher/wiki/Cheat-Sheet#prefetch)
     * [ImageDataProvider](https://github.com/onevcat/Kingfisher/wiki/Cheat-Sheet#prefetch)
     * [Indicator](https://github.com/onevcat/Kingfisher/wiki/Cheat-Sheet#indicator)
+    * [Retry](https://github.com/onevcat/Kingfisher/wiki/Cheat-Sheet#retry)
     * [Other Options](https://github.com/onevcat/Kingfisher/wiki/Cheat-Sheet#other-options)
     * [Animated Images](https://github.com/onevcat/Kingfisher/wiki/Cheat-Sheet#animated-images)
     * [Performance Tips](https://github.com/onevcat/Kingfisher/wiki/Cheat-Sheet#performance-tips)

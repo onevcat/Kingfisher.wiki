@@ -720,6 +720,22 @@ imageView.kf.setImage(with: url, progressBlock: {
 
 The `progressBlock` will be only called if your server response contains the "Content-Length" in the header.
 
+### Retry
+
+Use `.retryStrategy` and `DelayRetryStrategy` to implement a simple retry mechanism when setting an image:
+
+```swift
+let retry = DelayRetryStrategy(maxRetryCount: 5, retryInterval: .seconds(3))
+imageView.kf.setImage(with: url, options: [.retryStrategy(retry)])
+```
+
+This will retry the target URL for at most 5 times, with a constant 3 seconds as the interval between each attempt.
+You can also choose an `.accumulated(3)` as the retry interval, which gives you an accumulated `3 -> 6 -> 9 -> 12 -> 15` 
+retry interval. Or you can even define your own interval pattern by `.custom`.
+
+If you need more control for the retry strategy, implement your own type conforming to the [`RetryStrategy` protocol](https://onevcat.github.io/Kingfisher/Protocols/RetryStrategy.html).
+
+
 ### Other options
 
 #### Skipping cache searching, force downloading image again 
