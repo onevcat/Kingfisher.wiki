@@ -29,9 +29,14 @@ Both Kingfisher and KingfisherSwiftUI will be built when you run `carthage updat
 ```swift
 import SwiftUI
 
-// If you are using SPM or Carthage, the SwiftUI support is defined in a new module.
+// Choose one from 1 or 2:
+
+// 1. If you are using SPM or Carthage, the SwiftUI support is defined in a new module.
 import KingfisherSwiftUI
-// If you are using CocoaPods, in which the SwiftUI support is defined in the same module.
+
+// 2. If you are using CocoaPods, in which the SwiftUI support is defined in the Kingfisher module.
+//    Here we choose to just import the `KFImage` type instead of the whole module, 
+//    to prevent the conflicting between `Kingfisher.View` and `SwiftUI.View`
 import struct Kingfisher.KFImage
 
 struct ContentView: View {
