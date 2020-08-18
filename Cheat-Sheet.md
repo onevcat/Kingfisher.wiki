@@ -624,9 +624,27 @@ let processor = RoundCornerImageProcessor(cornerRadius: 20)
 imageView.kf.setImage(with: provider, options: [.processor(processor)])
 ```
 
-#### Creating your own image data provider
+#### Image from Base64 String
 
-In Kingfisher, we also have a `Base64ImageDataProvider` to load an image from a Base64 string and a general purpose `RawImageDataProvider` to provide an image from any raw data.
+Use `Base64ImageDataProvider` to provide an image from base64 encoded data. All other features you expected, such as cache or image processors, should work as they are as when getting images from an URL.
+
+```swift
+let provider = Base64ImageDataProvider(base64String: "\/9j\/4AAQSkZJRgABAQA...", cacheKey: "some-cache-key")
+imageView.kf.setImage(with: provider)
+```
+
+#### Generating Image from AVAsset
+
+Use `AVAssetImageDataProvider` to generate an image from a video URL or `AVAsset` at a given time:
+
+```swift
+let provider = AVAssetImageDataProvider(
+    assetURL: URL(string: "https://example.com/your_video.mp4")!,
+    seconds: 15.0
+)
+```
+
+#### Creating your own image data provider
 
 If you want to create your own image data provider type, conform to `ImageDataProvider` protocol by implementing a `cacheKey` and a `data(handler:)` method to provide image data:
 
