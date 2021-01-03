@@ -83,7 +83,7 @@ At last, you need to set up your Xcode project manually to add the Kingfisher fr
 From Xcode 11, you can use [Swift Package Manager](https://swift.org/package-manager/) to add Kingfisher to your project.
 
 1. Select File > Swift Packages > Add Package Dependency. Enter `https://github.com/onevcat/Kingfisher.git` in the "Choose Package Repository" dialog.
-2. In the next page, specify the version resolving rule as "Up to Next Major" with "5.8.0" as its earliest version.
+2. In the next page, specify the version resolving rule as "Up to Next Major" with "6.0.0" as its earliest version.
 3. After Xcode checking out the source and resolving the version, you can choose the "Kingfisher" library and add it to your app target.
 
 ![](https://user-images.githubusercontent.com/1019875/103471359-d22b9d80-4dc2-11eb-90e9-3c90c4ebc4a1.png)
