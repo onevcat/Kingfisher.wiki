@@ -20,7 +20,7 @@
     * [Animated Images](https://github.com/onevcat/Kingfisher/wiki/Cheat-Sheet#animated-images)
     * [Performance Tips](https://github.com/onevcat/Kingfisher/wiki/Cheat-Sheet#performance-tips)
 * [SwiftUI Support](https://github.com/onevcat/Kingfisher/wiki/SwiftUI-Support)
-* [API Reference](https://onevcat.github.io/Kingfisher/)
+* [API Reference](https://kingfisher.onevcat.com/)
 
 ## Migration Guide
 

@@ -1,24 +1,28 @@
 Kingfisher itself is a combination of image downloader, cache layer and some extensions of UI elements.
 
-The image downloader and cache layer is platform independency, so you can easily reuse in a SwiftUI app. From version 5.8.0, we added a new wrapper framework, KingfisherSwiftUI, to provide a `KFImage` type to simplify the async image setting tasks. It conforms `SwiftUI.View` so you can integrate it to your SwiftUI app without effort. Behind the scene, it is driven by the powerful Kingfisher framework.
+The image downloader and cache layer is platform independency, so you can easily reuse in a SwiftUI app. From version 5.8.0, we added support to load an image in SwiftUI world: by providing a `KFImage` type to simplify the async image setting tasks. It conforms `SwiftUI.View` so you can integrate it to your SwiftUI app without effort. Behind the scene, it is driven by the powerful Kingfisher framework.
 
-The same as SwiftUI, KingfisherSwiftUI is still in its early age. Please feel free to try and give any feedback!
+The same as SwiftUI, the SwiftUI part of Kingfisher is still in its early age. Please feel free to try and give any feedback!
 
 ## Installation
 
-In general, you can follow the steps in the [Install Kingfisher](https://github.com/onevcat/Kingfisher/wiki/Installation-Guide) guide. Choose the way you like, but with some small modification.
+No additional installation is required if you are using Kingfisher version 6.
 
-### Swift Package Manager
-
-Instead of adding `Kingfisher` to your project, you need to add `KingfisherSwiftUI` in the final step.
-
-### CocoaPods
-
-SwiftUI support is provided in a sub-spec. So instead of specifying `pod 'Kingfisher'`, you need `pod 'Kingfisher/SwiftUI'`.
-
-### Carthage
-
-Both Kingfisher and KingfisherSwiftUI will be built when you run `carthage update`. You need to drag and add both frameworks to your project. Also remember to add both `Kingfisher.framework` and `KingfisherSwiftUI.framework` to the "Input Files" and "Output Files".
+> SwiftUI support in Kingfisher v5 
+> 
+> If you are still in version 5, in general, you can follow the steps in the [Install Kingfisher](https://github.com/onevcat/Kingfisher/wiki/Installation-Guide) guide. Choose the way you like, but with some small modification.
+> 
+> ### Swift Package Manager
+> 
+> Instead of adding `Kingfisher` to your project, you need to add `KingfisherSwiftUI` in the final step.
+> 
+> ### CocoaPods
+> 
+> SwiftUI support is provided in a sub-spec. So instead of specifying `pod 'Kingfisher'`, you need `pod 'Kingfisher/SwiftUI'`.
+> 
+> ### Carthage
+> 
+> Both Kingfisher and KingfisherSwiftUI will be built when you run `carthage update`. You need to drag and add both frameworks to your project. Also remember to add both `Kingfisher.framework` and `KingfisherSwiftUI.framework` to the "Input Files" and "Output Files".
 
 ## Using `KFImage`
 
@@ -28,16 +32,7 @@ Both Kingfisher and KingfisherSwiftUI will be built when you run `carthage updat
 
 ```swift
 import SwiftUI
-
-// Choose one from 1 or 2:
-
-// 1. If you are using SPM or Carthage, the SwiftUI support is defined in a new module.
-import KingfisherSwiftUI
-
-// 2. If you are using CocoaPods, in which the SwiftUI support is defined in the Kingfisher module.
-//    Here we choose to just import the `KFImage` type instead of the whole module, 
-//    to prevent the conflicting between `Kingfisher.View` and `SwiftUI.View`
-import struct Kingfisher.KFImage
+import Kingfisher
 
 struct ContentView: View {
     let url = URL(
@@ -49,11 +44,7 @@ struct ContentView: View {
 }
 ```
 
-> Kingfisher contains some general purpose types like `Kingfisher.Image` and `Kingfisher.View`. If you import the whole
-> SwiftUI and Kingfisher at the same time, you will suffer from a name conflicting. To avoid that, only import the 
-> necessary types from Kingfisher, such as `import struct Kingfisher.KFImage` or `import class Kingfisher.KingfisherManager`.
-
-The code above will download the target `url`, and displays it in a SwiftUI.Image internally. At the same time, it 
+The code above will download the target `url` when it is going to appear on screen, and displays it in a `SwiftUI.Image` internally. At the same time, it 
 stores the downloaded image in both memory cache and disk cache. When you set the same URL with `KFImage`, it will be 
 loaded from the cache.
 
@@ -81,6 +72,13 @@ Besides of general view modifiers, `KFImage` also supports some others. It helps
 
 ```swift
 KFImage(url)
+    .placeholder {
+        // Placeholder while downloading.
+        Image(systemName: "arrow.2.circlepath.circle")
+            .font(.largeTitle)
+            .opacity(0.3)
+    }
+    .retry(maxCount: 3, interval: .seconds(5))
     .onSuccess { r in
         // r: RetrieveImageResult
         print("success: \(r)")
@@ -88,12 +86,6 @@ KFImage(url)
     .onFailure { e in
         // e: KingfisherError
         print("failure: \(e)")
-    }
-    .placeholder {
-        // Placeholder while downloading.
-        Image(systemName: "arrow.2.circlepath.circle")
-            .font(.largeTitle)
-            .opacity(0.3)
     }
 ```
 
@@ -126,18 +118,14 @@ KFImage(source: .network(resource))
 
 #### Options
 
-Almost all options are still valid in `KFImage`, including the image processors and fade transition. Pass them as a parameter to the initializer:
+Most of the Kingfisher options (but not all) are still valid in `KFImage`. Call the available methods from `KFOptionSetter` extensions to apply them to a `KFImage`:
 
 ```swift
-KFImage(
-    url,
-    options: [
-        .transition(.fade(0.2)),
-        .processor(
-            DownsamplingImageProcessor(size: CGSize(width: 50, height: 50))
-        ),
-        .cacheOriginalImage
-    ])
+KFImage(url)
+    .downsampling(size: CGSize(width: 50, height: 50))
+    .retry(maxCount: 3, interval: .seconds(5))
+    .cacheOriginalImage()
+    // etc.
 ```
 
-Your knowledge of Kingfisher also applies in the KingfisherSwiftUI and `KFImage` type. So remember to read the [Cheat Sheet](https://github.com/onevcat/Kingfisher/wiki/Cheat-Sheet) of Kingfisher!
+Your knowledge of Kingfisher under UIKit/AppKit also applies to `KFImage` type. So remember to read the [Cheat Sheet](https://github.com/onevcat/Kingfisher/wiki/Cheat-Sheet) of Kingfisher!

@@ -116,7 +116,7 @@ You may wonder, why not just use a `ResizingImageProcessor` for it? The `Resizin
 
 ### Kingfisher Options
 
-The [rich options](http://onevcat.github.io/Kingfisher/Enums/KingfisherOptionsInfoItem.html) makes Kingfisher a powerful and flexible framework. You can customize an image task for using a different processor, sending the result to a different cache, or modifying the original request, by sending an array of `KingfisherOptionsInfoItem`.
+The [rich options](https://kingfisher.onevcat.com/kingfisheroptionsinfoitem/) makes Kingfisher a powerful and flexible framework. You can customize an image task for using a different processor, sending the result to a different cache, or modifying the original request, by sending an array of `KingfisherOptionsInfoItem`.
 
 Inside Kingfisher, we are also using these options to pass information and requirement when communicating between different parts. It is not so efficient to this every time. So now we introduced a `KingfisherParsedOptionsInfo` type. The input `KingfisherOptionsInfo` will be parsed once to a better format that Kingfisher could understand.
 

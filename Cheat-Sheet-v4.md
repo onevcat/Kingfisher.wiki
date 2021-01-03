@@ -625,6 +625,6 @@ extension Image {
 }
 ```
 
-Please also see the full [API Reference](http://onevcat.github.io/Kingfisher/) to find out more.
+Please also see the full [API Reference](https://kingfisher.onevcat.com/) to find out more.
 
 

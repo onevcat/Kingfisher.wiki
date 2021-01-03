@@ -1,12 +1,6 @@
 > #### Everything has a beginning. For using a framework, it's installation.
 
-## Versions
-
-Kingfisher supports from Swift 4 from [version 5.0](https://github.com/onevcat/Kingfisher/releases/tag/5.0.0). If you are trying to use Kingfisher with an earlier Swift version, see the [release page](https://github.com/onevcat/Kingfisher/releases) to find what you need. We will use the latest version in this guide. But the installation process should be the same for all versions except the version number.
-
 ## Installation
-
-> **Caution** This is the guide for Kingfisher used in a UIKit or AppKit app. To install Kingfisher to a SwiftUI app, check the [SwiftUI Support](https://github.com/onevcat/Kingfisher/wiki/SwiftUI-Support) page instead.
 
 ### CocoaPods
 
@@ -26,7 +20,7 @@ use_frameworks!
 target 'MyApp' do
   # your other pod
   # ...
-  pod 'Kingfisher', '~> 5.0'
+  pod 'Kingfisher', '~> 6.0'
 end
 ```
 
@@ -52,10 +46,8 @@ $ brew install carthage
 To integrate Kingfisher into your Xcode project using Carthage, specify it in your `Cartfile`:
 
 ``` ogdl
-github "onevcat/Kingfisher" ~> 5.0
+github "onevcat/Kingfisher" ~> 6.0
 ```
-
-> To build Kingfisher 5.8.0 or later with Carthage, you need Xcode 11 or later. If you have to use Xcode 10 for a while, please use version 5.7.1 by changing `~> 5.0` to `== 5.7.1`.
 
 Then, run the following command to build the Kingfisher framework:
 
@@ -94,7 +86,7 @@ From Xcode 11, you can use [Swift Package Manager](https://swift.org/package-man
 2. In the next page, specify the version resolving rule as "Up to Next Major" with "5.8.0" as its earliest version.
 3. After Xcode checking out the source and resolving the version, you can choose the "Kingfisher" library and add it to your app target.
 
-![](https://user-images.githubusercontent.com/1019875/65651841-a3186f00-e04a-11e9-90df-22f379c5ccfa.png)
+![](https://user-images.githubusercontent.com/1019875/103471359-d22b9d80-4dc2-11eb-90e9-3c90c4ebc4a1.png)
 
 If you encounter any problem or have a question on adding the package to an Xcode project, I suggest reading the [Adding Package Dependencies to Your App](https://developer.apple.com/documentation/xcode/adding_package_dependencies_to_your_app) guide article from Apple.
 
