@@ -316,6 +316,36 @@ downloader.downloadImage(with: url, options: [.requestModifier(modifier)]) {
 imageView.kf.setImage(with: url, options: [.requestModifier(modifier)])
 ```
 
+#### Async Request Modifier
+
+If you need to perform some asynchronous operation before modifying the request, create a type and conform to `AsyncImageDownloadRequestModifier`:
+
+```swift
+class AsyncModifier: AsyncImageDownloadRequestModifier {
+    var onDownloadTaskStarted: ((DownloadTask?) -> Void)?
+
+    func modified(for request: URLRequest, reportModified: @escaping (URLRequest?) -> Void) {
+        var r = request
+        someAsyncOperation { result in
+            r.someProperty = result.property
+            reportModified(r)
+        }
+    }
+}
+```
+
+Similar as above, you can use the `.requestModifier` to use this modifier. In this case, the `setImage(with:options:)` or `ImageDownloader.downloadImage(with:options:)` method will not return a `DownloadTask` anymore (since it does not start the download task immediately). Instead, you observe one from the `onDownloadTaskStarted` callback if you need a reference to the task:
+
+```swift
+let modifier = AsyncModifier()
+modifier.onDownloadTaskStarted = { task in
+    if let task = task {
+        print("A download task started: \(task)")
+    }
+}
+let nilTask = imageView.kf.setImage(with: url, options: [.requestModifier(modifier)])
+```
+
 #### Cancelling a download task
 
 If the downloading started, a `DownloadTask` will be returned. You can use it to cancel an on-going download task:
@@ -814,6 +844,32 @@ imageView.kf.setImage(with: url, options: [.waitForCache]) { _ in
 ```
 
 This is only for disk image cache, which involves to async I/O. For the memory cache, everything goes synchronously, so the image should be always in the memory cache.
+
+#### Low Data Mode
+
+From iOS 13, Apple allows user to choose to turn on [Low Data Mode] to save cellular and Wi-Fi usage. To respect this setting, you can provide an alternative (usually low-resolution) version of the image and Kingfisher will use that when Low Data Mode is enabled:
+
+```swift
+imageView.kf.setImage(
+    with: highResolutionURL, 
+    options: [.lowDataSource(.network(lowResolutionURL)]
+)
+```
+
+If there is no network restriction applied by user, `highResolutionURL` will be used. Otherwise, when the device is under Low Data Mode and the `highResolutionURL` version is not hit in the cache, `lowResolutionURL` will be used.
+
+Since `.lowDataSource` accept any `Source` parameter instead of only a URL, you can also pass in a local image provider to prevent any downloading task:
+
+```swift
+imageView.kf.setImage(
+    with: highResolutionURL, 
+    options: [
+        .provider(LocalFileImageDataProvider(fileURL: localFileURL))
+    ]
+)
+```
+
+> If `.lowDataSource` option is not provided, the `highResolutionURL` will be always used, regardless of the Low Data Mode setting on the device.
 
 #### For `UIButton` & `NSButton`
 
