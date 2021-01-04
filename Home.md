@@ -37,7 +37,7 @@
 ## Communication
 
 * [FAQ](https://github.com/onevcat/Kingfisher/wiki/FAQ) page is a good place to see whether your question is already asked.
-* Ask a question in [GitHub Discussions](https://github.com/onevcat/Kingfisher/discussions) or [Stack Overflow](http://stackoverflow.com/search?q=kingfisher)) if you need help.
+* Ask a question in [GitHub Discussions](https://github.com/onevcat/Kingfisher/discussions) or [Stack Overflow](http://stackoverflow.com/search?q=kingfisher) if you need help.
 * [Submit an issue](https://github.com/onevcat/Kingfisher/issues/new) if you found a bug or have a feature request.
 * [Open a pull request](https://github.com/onevcat/Kingfisher/compare) when you prepared to contribute. Before that, it is encouraged to open an issue to discuss.
 
