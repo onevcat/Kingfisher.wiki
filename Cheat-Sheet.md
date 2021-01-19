@@ -493,7 +493,7 @@ imageView.kf.setImage(with: url, options: [.processor(processor)])
 
 ```swift
 // First blur the image, then make it round cornered.
-let processor = BlurImageProcessor(blurRadius: 4) >> RoundCornerImageProcessor(cornerRadius: 20)
+let processor = BlurImageProcessor(blurRadius: 4) |> RoundCornerImageProcessor(cornerRadius: 20)
 imageView.kf.setImage(with: url, options: [.processor(processor)])
 ```
 
