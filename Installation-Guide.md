@@ -100,7 +100,13 @@ It is not recommended to install the framework manually, but if you prefer not t
 $ git submodule add https://github.com/onevcat/Kingfisher.git
 ```
 
-- Open the `Kingfisher` folder, and drag `Kingfisher.xcodeproj` into the file navigator of your app project, under your app project.
+- The master branch of Kingfisher project is under active development and it may break time to time. So I suggest always use a tagged version whenever possible:
+
+```bash
+cd Kingfisher && git checkout 6.0.0
+```
+
+- Open the `Kingfisher` folder in Finder, and drag `Kingfisher.xcodeproj` into the file navigator of your app project, under your app project in Xcode.
 - In Xcode, navigate to the target configuration window by clicking on the blue project icon, and selecting the application target under the "Targets" heading in the sidebar.
 - In the tab bar at the top of that window, open the "Build Phases" panel.
 - Expand the "Target Dependencies" group, and add `Kingfisher.framework`.
