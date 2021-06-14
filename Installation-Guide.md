@@ -100,7 +100,7 @@ It is not recommended to install the framework manually, but if you prefer not t
 $ git submodule add https://github.com/onevcat/Kingfisher.git
 ```
 
-- The master branch of Kingfisher project is under active development and it may break time to time. So I suggest always use a tagged version whenever possible:
+- The master branch of Kingfisher project is under active development and it may break time to time. So I suggest always use a tagged version whenever possible. Remember to replace the version number to [the one you want to use](https://github.com/onevcat/Kingfisher/releases).
 
 ```bash
 cd Kingfisher && git checkout 6.0.0
