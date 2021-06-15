@@ -2,6 +2,18 @@
 
 ## Installation
 
+### Swift Package Manager
+
+From Xcode 11, you can use [Swift Package Manager](https://swift.org/package-manager/) to add Kingfisher to your project.
+
+1. Select File > Swift Packages > Add Package Dependency. Enter `https://github.com/onevcat/Kingfisher.git` in the "Choose Package Repository" dialog.
+2. In the next page, specify the version resolving rule as "Up to Next Major" with "6.0.0" as its earliest version.
+3. After Xcode checking out the source and resolving the version, you can choose the "Kingfisher" library and add it to your app target.
+
+![](https://user-images.githubusercontent.com/1019875/103471359-d22b9d80-4dc2-11eb-90e9-3c90c4ebc4a1.png)
+
+If you encounter any problem or have a question on adding the package to an Xcode project, I suggest reading the [Adding Package Dependencies to Your App](https://developer.apple.com/documentation/xcode/adding_package_dependencies_to_your_app) guide article from Apple.
+
 ### CocoaPods
 
 [CocoaPods](http://cocoapods.org) is a dependency manager for Cocoa projects. You can install it with the following command:
@@ -77,18 +89,6 @@ At last, you need to set up your Xcode project manually to add the Kingfisher fr
   ```
   $(BUILT_PRODUCTS_DIR)/$(FRAMEWORKS_FOLDER_PATH)/Kingfisher.framework
   ```
-
-### Swift Package Manager
-
-From Xcode 11, you can use [Swift Package Manager](https://swift.org/package-manager/) to add Kingfisher to your project.
-
-1. Select File > Swift Packages > Add Package Dependency. Enter `https://github.com/onevcat/Kingfisher.git` in the "Choose Package Repository" dialog.
-2. In the next page, specify the version resolving rule as "Up to Next Major" with "6.0.0" as its earliest version.
-3. After Xcode checking out the source and resolving the version, you can choose the "Kingfisher" library and add it to your app target.
-
-![](https://user-images.githubusercontent.com/1019875/103471359-d22b9d80-4dc2-11eb-90e9-3c90c4ebc4a1.png)
-
-If you encounter any problem or have a question on adding the package to an Xcode project, I suggest reading the [Adding Package Dependencies to Your App](https://developer.apple.com/documentation/xcode/adding_package_dependencies_to_your_app) guide article from Apple.
 
 ### Manually
 
