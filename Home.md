@@ -24,10 +24,11 @@
 
 ## Migration Guide
 
-* [6.0 Migration Guide](https://github.com/onevcat/Kingfisher/wiki/Kingfisher-6.0-Migration-Guide)
+* [7.0 Migration Guide](https://github.com/onevcat/Kingfisher/wiki/Kingfisher-7.0-Migration-Guide)
 
 ### Outdated
 
+* [6.0 Migration Guide](https://github.com/onevcat/Kingfisher/wiki/Kingfisher-6.0-Migration-Guide)
 * [What's new in Kingfisher 5](https://github.com/onevcat/Kingfisher/wiki/New-In-Kingfisher-5)
 * [5.0 Migration Guide](https://github.com/onevcat/Kingfisher/wiki/Kingfisher-5.0-Migration-Guide)
 * 4.0 Migration - Source compatible with 3.0, just Swift version update. Please ensure there is no warning before upgrading to Kingfisher 4.

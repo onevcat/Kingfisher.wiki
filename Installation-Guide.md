@@ -7,7 +7,7 @@
 From Xcode 11, you can use [Swift Package Manager](https://swift.org/package-manager/) to add Kingfisher to your project.
 
 1. Select File > Swift Packages > Add Package Dependency. Enter `https://github.com/onevcat/Kingfisher.git` in the "Choose Package Repository" dialog.
-2. In the next page, specify the version resolving rule as "Up to Next Major" with "6.0.0" as its earliest version.
+2. In the next page, specify the version resolving rule as "Up to Next Major" with "7.0.0" as its earliest version.
 3. After Xcode checking out the source and resolving the version, you can choose the "Kingfisher" library and add it to your app target.
 
 ![](https://user-images.githubusercontent.com/1019875/103471359-d22b9d80-4dc2-11eb-90e9-3c90c4ebc4a1.png)
@@ -26,13 +26,13 @@ To integrate Kingfisher into your Xcode project using CocoaPods, specify it to a
 
 ``` ruby
 source 'https://github.com/CocoaPods/Specs.git'
-platform :ios, '10.0'
+platform :ios, '12.0'
 use_frameworks!
 
 target 'MyApp' do
   # your other pod
   # ...
-  pod 'Kingfisher', '~> 6.0'
+  pod 'Kingfisher', '~> 7.0'
 end
 ```
 
@@ -58,7 +58,7 @@ $ brew install carthage
 To integrate Kingfisher into your Xcode project using Carthage, specify it in your `Cartfile`:
 
 ``` ogdl
-github "onevcat/Kingfisher" ~> 6.0
+github "onevcat/Kingfisher" ~> 7.0
 ```
 
 Then, run the following command to build the Kingfisher framework:
@@ -103,7 +103,7 @@ $ git submodule add https://github.com/onevcat/Kingfisher.git
 - The master branch of Kingfisher project is under active development and it may break time to time. So I suggest always use a tagged version whenever possible. Remember to replace the version number to [the one you want to use](https://github.com/onevcat/Kingfisher/releases).
 
 ```bash
-cd Kingfisher && git checkout 6.0.0
+cd Kingfisher && git checkout 7.0.0
 ```
 
 - Open the `Kingfisher` folder in Finder, and drag `Kingfisher.xcodeproj` into the file navigator of your app project, under your app project in Xcode.

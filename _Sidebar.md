@@ -20,7 +20,7 @@
 
 ## Migration Guide
 
-* [6.0 Migration Guide](https://github.com/onevcat/Kingfisher/wiki/Kingfisher-6.0-Migration-Guide)
+* [7.0 Migration Guide](https://github.com/onevcat/Kingfisher/wiki/Kingfisher-7.0-Migration-Guide)
 
 ## Communication
 
@@ -36,6 +36,7 @@
 
 ## Outdated
 
+* [6.0 Migration Guide](https://github.com/onevcat/Kingfisher/wiki/Kingfisher-6.0-Migration-Guide)
 * [What's new in Kingfisher 5](https://github.com/onevcat/Kingfisher/wiki/New-In-Kingfisher-5)
 * [5.0 Migration Guide](https://github.com/onevcat/Kingfisher/wiki/Kingfisher-5.0-Migration-Guide)
 * [Cheat Sheet - v4](https://github.com/onevcat/Kingfisher/wiki/Cheat-Sheet-v4)
