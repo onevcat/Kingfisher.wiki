@@ -112,7 +112,7 @@ Kingfisher is using a hybrid `ImageCache` to manage the cached images, It consis
 
 #### Using another cache key
 
-By default, The `absoluteString` of `url` will be used as the cache key. You can change it by creating an `ImageResource` with your own key.
+By default, URL will be used to create a string for the cache key. For network URLs, the `absoluteString` will be used. In any case, you change the key by creating an `ImageResource` with your own key.
 
 ```swift
 let resource = ImageResource(downloadURL: url, cacheKey: "my_cache_key")
