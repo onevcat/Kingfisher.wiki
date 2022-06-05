@@ -2,7 +2,7 @@
 
 This documentation will describe some most common usage of Kingfisher. The code snippet is based on iOS. However, the similar code should also work for other platforms like macOS or tvOS, by replacing the corresponding class (such as `UIImage` to `NSImage`, etc).
 
-This guide covers the most useful part of Kingfisher components. If you want to know the detail of them, please also check the full [API Reference](https://kingfisher.onevcat.com/).
+This guide covers the most useful part of Kingfisher components. If you want to know the detail of them, please also check the full [API Reference](https://swiftpackageindex.com/onevcat/Kingfisher/master/documentation/kingfisher/).
 
 ### Most common tasks
 
@@ -781,7 +781,7 @@ This will retry the target URL for at most 5 times, with a constant 3 seconds as
 You can also choose an `.accumulated(3)` as the retry interval, which gives you an accumulated `3 -> 6 -> 9 -> 12 -> 15` 
 retry interval. Or you can even define your own interval pattern by `.custom`.
 
-If you need more control for the retry strategy, implement your own type conforming to the [`RetryStrategy` protocol](https://kingfisher.onevcat.com/retrystrategy/).
+If you need more control for the retry strategy, implement your own type conforming to the [`RetryStrategy` protocol](https://swiftpackageindex.com/onevcat/Kingfisher/master/documentation/kingfisher/retrystrategy/).
 
 
 ### Other options

@@ -143,7 +143,7 @@ let error: KingfisherError = //...
 let imageNotFound = error.isInvalidResponseStatusCode(404)
 ```
 
-Since we are using the same error type name `KingfisherError`, if you are checking error number for the old `KingfisherError`, it might not compile anymore. For example, there is no such thing like `KingfisherError.invalidStatusCode.rawValue`. Instead, you need to check `error.isInvalidResponseStatusCode`. It might take you some time to transform your old error handling code. Read the [API reference](https://kingfisher.onevcat.com/kingfishererror/) for `KingfisherError` to know what kinds of errors there are, and the meaning of each error case.
+Since we are using the same error type name `KingfisherError`, if you are checking error number for the old `KingfisherError`, it might not compile anymore. For example, there is no such thing like `KingfisherError.invalidStatusCode.rawValue`. Instead, you need to check `error.isInvalidResponseStatusCode`. It might take you some time to transform your old error handling code. Read the [API reference](https://swiftpackageindex.com/onevcat/Kingfisher/master/documentation/kingfisher/kingfishererror/) for `KingfisherError` to know what kinds of errors there are, and the meaning of each error case.
 
 #### Easier Task Management
 

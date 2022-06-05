@@ -625,6 +625,6 @@ extension Image {
 }
 ```
 
-Please also see the full [API Reference](https://kingfisher.onevcat.com/) to find out more.
+Please also see the full [API Reference](https://swiftpackageindex.com/onevcat/Kingfisher/master/documentation/kingfisher/) to find out more.
 
 
