@@ -502,31 +502,31 @@ imageView.kf.setImage(with: url, options: [.processor(processor)])
 Make a type conforming to `ImageProcessor` by implementing `identifier` and `process`:
 
 ```swift
-struct WebpProcessor: ImageProcessor {
+struct MyProcessor: ImageProcessor {
 
     // `identifier` should be the same for processors with the same properties/functionality
     // It will be used when storing and retrieving the image to/from cache.
-    let identifier = "com.yourdomain.webpprocessor"
+    let identifier = "com.yourdomain.myprocessor"
     
     // Convert input data/image to target image and return it.
     func process(item: ImageProcessItem, options: KingfisherParsedOptionsInfo) -> Image? {
         switch item {
         case .image(let image):
-            print("already an image")
+            // A previous processor already converted the image to an image object.
+            // You can do whatever you want to apply to the image and return the result.
             return image
         case .data(let data):
-            return WebpFramework.createImage(from: webpData)
+            // Your own way to convert some data to an image.
+            return createAnImage(data: data)
         }
     }
 }
 
 // Then pass it to the `setImage` methods:
-let processor = WebpProcessor()
-let url = URL(string: "https://example.com/image.webp")
+let processor = MyProcessor()
+let url = URL(string: "https://example.com/my_image.png")
 imageView.kf.setImage(with: url, options: [.processor(processor)])
 ```
-
-> `WebpFramework` is an external framework you may use to parse WebP data. Currently, Kingfisher does not support WebP image out of the box.
 
 #### Creating a processor from `CIFilter`
 
@@ -579,19 +579,19 @@ imageView.kf.setImage(with: url,
 Make a type conforming to `CacheSerializer` by implementing `data(with:original:)` and `image(with:options:)`:
 
 ```swift
-struct WebpCacheSerializer: CacheSerializer {
+struct MyCacheSerializer: CacheSerializer {
     func data(with image: Image, original: Data?) -> Data? {
-        return WebpFramework.webpData(of: image)
+        return MyFramework.data(of: image)
     }
     
     func image(with data: Data, options: KingfisherParsedOptionsInfo?) -> Image? {
-        return WebpFramework.createImage(from: webpData)
+        return MyFramework.createImage(from: data)
     }
 }
 
 // Then pass it to the `setImage` methods:
-let serializer = WebpCacheSerializer()
-let url = URL(string: "https://yourdomain.com/example.webp")
+let serializer = MyCacheSerializer()
+let url = URL(string: "https://yourdomain.com/example.png")
 imageView.kf.setImage(with: url, options: [.cacheSerializer(serializer)])
 ```
 
