@@ -28,7 +28,7 @@ Here are some featured articles in the new documentation site:
 
 ---
 
-> Deprecated. For reference only.
+> Deprecated below. For reference only.
 
 ## Getting Started
 
