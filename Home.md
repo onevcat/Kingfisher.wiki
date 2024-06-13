@@ -2,6 +2,34 @@
 
 > #### A powerful and pure Swift library for downloading and caching image from the web.
 
+# Wiki Deprecated
+
+> [!Important]
+> This wiki page is already deprecated. Check the documentation site of Kingfisher instead:
+>
+> **[Documentation/Kingfisher](https://swiftpackageindex.com/onevcat/Kingfisher/master/documentation/kingfisher)**
+
+Here are some featured articles in the new documentation site:
+
+- [Getting Started](https://swiftpackageindex.com/onevcat/kingfisher/master/documentation/kingfisher/gettingstarted)
+    - [UIKit Tutorial](https://swiftpackageindex.com/onevcat/kingfisher/master/tutorials/kingfisher/gettingstarteduikit)
+    - [SwiftUI Tutorial](https://swiftpackageindex.com/onevcat/kingfisher/master/tutorials/kingfisher/gettingstartedswiftui)
+- [Common Tasks - General](https://swiftpackageindex.com/onevcat/kingfisher/master/documentation/kingfisher/commontasks)
+    - [Common Tasks - Cache](https://swiftpackageindex.com/onevcat/kingfisher/master/documentation/kingfisher/commontasks_cache)
+    - [Common Tasks - Downloader](https://swiftpackageindex.com/onevcat/kingfisher/master/documentation/kingfisher/commontasks_downloader)
+    - [Common tasks - Processor](https://swiftpackageindex.com/onevcat/kingfisher/master/documentation/kingfisher/commontasks_processor)
+- [Migration Guide](https://swiftpackageindex.com/onevcat/kingfisher/master/documentation/kingfisher/migrationguide)
+
+### Communication
+
+* Ask a question in [GitHub Discussions](https://github.com/onevcat/Kingfisher/discussions) or [Stack Overflow](http://stackoverflow.com/search?q=kingfisher) if you need help.
+* [Submit an issue](https://github.com/onevcat/Kingfisher/issues/new) if you found a bug or have a feature request.
+* [Open a pull request](https://github.com/onevcat/Kingfisher/compare) when you prepared to contribute. Before that, it is encouraged to open an issue to discuss.
+
+---
+
+> Deprecated. For reference only.
+
 ## Getting Started
 
 * [Getting Started with Kingfisher](https://github.com/onevcat/Kingfisher/wiki/Getting-Started-with-Kingfisher)
